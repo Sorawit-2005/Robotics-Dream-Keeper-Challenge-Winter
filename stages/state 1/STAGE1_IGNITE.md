@@ -77,7 +77,7 @@ The log identifies the runtime as CPU on aarch64 and reports roughly 1.6 seconds
 - [x] Verify that [Showcase PR #18](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) was merged. The [official project profile](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Sorawit-Project-GuardianBot.md) records Stage 1 as completed (RDK Explorer).
 - [ ] Find the original flashing tool, image filename, and successful flash evidence, or confirm with the organizers whether boot and SSH evidence are acceptable.
 - [ ] Verify the installation steps for Ultralytics and PyTorch on a fresh system.
-- [ ] Add the permalink to the Stage 1 check-in in the personal Discord challenge thread.
+- [x] Link the [Stage 1 Discord check-in](https://discord.com/channels/1300358874280230994/1569703774304608317/1569739961228591124) in the personal challenge thread.
 - [ ] Verify RDK Studio activation for the registration checklist.
 
 [Official Stage 1 requirements](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/stages/stage1-ignite.md)
