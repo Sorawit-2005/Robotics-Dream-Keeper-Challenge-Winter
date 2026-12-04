@@ -78,6 +78,6 @@ The log identifies the runtime as CPU on aarch64 and reports roughly 1.6 seconds
 - [ ] Find the original flashing tool, image filename, and successful flash evidence, or confirm with the organizers whether boot and SSH evidence are acceptable.
 - [ ] Verify the installation steps for Ultralytics and PyTorch on a fresh system.
 - [x] Link the [Stage 1 Discord check-in](https://discord.com/channels/1300358874280230994/1569703774304608317/1569739961228591124) in the personal challenge thread.
-- [ ] Verify RDK Studio activation for the registration checklist.
+- [x] Verify RDK Studio activation for the registration checklist. The Windows client was installed, signed in to D-Robotics, and opened Agent Workspace on December 5, 2026.
 
 [Official Stage 1 requirements](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/stages/stage1-ignite.md)
