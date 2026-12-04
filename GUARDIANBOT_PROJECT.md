@@ -4,17 +4,18 @@
 * **Project Name:** GuardianBot
 * **Project Category:** Smart Life Robotics
 * **Development Platform:** D-Robotics RDK X5
-* **Robot Platform:** MasterPi AI Vision Robot Arm with Mecanum Wheels
-* **Development Focus:** Edge AI, Computer Vision, Mobile Robotics, Robotic Manipulation
+* **Robot Platform:** Cytron Robo Base Mini Kit for 4WD (Mecanum Wheels)
+* **Chassis Controller:** Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6
+* **Development Focus:** Edge AI, Computer Vision, Mobile Robotics
 * **Competition:** Robotics Dream Keeper Challenge
 
 ---
 
 ## 1. Project Overview
 
-GuardianBot is a planned mobile indoor inspection robot built around the D-Robotics RDK X5 and MasterPi chassis. The Stage 3 baseline uses BPU person and object detection, CPU tracking, local event snapshots, and supervised low-speed Mecanum movement with a forward obstacle stop. The project is in Stage 2 design.
+GuardianBot is a planned mobile indoor inspection robot built around the D-Robotics RDK X5 and Cytron Robo Base Mini 4WD chassis. The Stage 3 baseline uses BPU person and object detection, CPU tracking, local event snapshots, and supervised low-speed Mecanum movement with a forward obstacle stop. The project is preparing Stage 3 integration.
 
-The [Stage 2 Proposal](docs/stage2/PROJECT_PROPOSAL.md) defines the demo scope and KPI targets. Autonomous waypoint patrol, arm-based camera adjustment, and a dashboard for event snapshots are optional extensions. Object pickup is future work.
+The [Stage 2 Proposal](docs/stage2/PROJECT_PROPOSAL.md) defines the demo scope and KPI targets. Autonomous waypoint patrol and a dashboard for event snapshots are optional extensions. Camera articulation and object pickup are future work.
 
 ## 2. Robot Capabilities
 
@@ -54,9 +55,9 @@ In the optional patrol extension, GuardianBot would navigate to predefined inspe
 
 For the baseline demo, the front range sensor measures distance ahead. The motion supervisor stops or inhibits forward movement when the path is blocked or the reading is invalid or stale. Test lateral and reverse movement separately in a cleared area under supervision.
 
-### 2.4 Robotic Arm
+### 2.4 Camera Mount
 
-The MasterPi arm and gripper are listed in the kit inventory. The exact revision and joint count are pending confirmation on the physical unit. Camera angle adjustment is optional after verifying the servo interface and movement limits. Object pickup is future work.
+Mount the Stage 1 USB camera in a fixed position on the Robo Base Mini. Verify the field of view and cable clearance during assembly.
 
 ### 2.5 Smart Event Monitoring
 
@@ -92,76 +93,23 @@ The RDK X5 serves as the primary computing unit of GuardianBot.
 
 **Key Highlight:** Equipped with a dedicated BPU (Brain Processing Unit) for AI acceleration, enabling real-time Edge AI directly on the robot.
 
-### 4.2 Robot Platform — MasterPi
-MasterPi serves as the mechanical base for mobility and object manipulation.
+### 4.2 Robot Platform — Robo Base Mini 4WD
 
-**Components:**
-* 4x Mecanum Wheels
-* 4x TT Motors
-* Robotic arm and gripper (revision and joint count pending confirmation)
-* Stage 1 USB camera for the baseline; kit camera compatibility pending
-* Apparent front ultrasonic module installed; exact model, wiring, and operation pending confirmation
-* Raspberry Pi chassis host and expansion board marked TurboPi; revisions pending
-* Battery System
+The selected Cytron Double Base 4WD kit provides two base plates, four Mecanum wheels and four TT motors. The motor interface is pending verification because the kit motors are rated 3–6 V and the Yahboom listing specifies motor channels for 12 V encoder motors.
 
 ### 4.3 Hardware Integration Concept
 
-The Stage 1 USB camera connects to the RDK X5. The RDK X5 sends bounded drive requests to a separately validated actuator controller. Confirm the MasterPi board revision, logic levels, protocol, and power requirements before choosing a controller path. The [Engineering Plan](docs/stage2/ENGINEERING_PLAN.md) records the BOM and fallback options.
+The Stage 1 USB camera connects to the RDK X5. The RDK X5 actuator bridge sends commands directly to the Yahboom STM32 chassis controller over planned USB serial. The front range sensor model and interface are pending selection. See the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) and [Stage 2 hardware inventory](docs/stage2/ENGINEERING_PLAN.md#bom).
 
 ---
 
-## 5. MasterPi Hardware Inventory
+## 5. Hardware Inventory
 
-### 5.1 Existing Hardware
-The project currently has two primary hardware sets available: **RDK X5** and **MasterPi**.
-
-**A. MasterPi AI Vision Robot Arm with Mecanum Wheels**
-
-| No. | Component | Quantity | Function |
-| :--- | :--- | :---: | :--- |
-| 1 | MasterPi Robotic Arm (Pre-assembled) | 1 | Pick up objects and adjust camera angles |
-| 2 | Chassis Brackets | 2 | Mount and support the robot frame |
-| 3 | Hiwonder expansion board marked TurboPi | 1 | Connect and control peripherals |
-| 4 | Battery Box | 1 | House the batteries |
-| 5 | Structural Blocks ($3 \times 3$ cm) | 3 | Structural assembly components |
-| 6 | Mecanum Wheels | 4 | Enable omnidirectional movement |
-| 7 | White Wheel Couplings | 4 | Connect motors to wheels |
-| 8 | TT Motors | 4 | Drive the wheels |
-| 9 | Lithium Batteries | 2 | Power supply |
-| 10 | USB Cable | 1 | Connect devices |
-| 11 | Battery Charger | 1 | Charge the batteries |
-| 12 | Phillips Screwdriver | 1 | Assembly and maintenance |
-| 13 | Nuts and Screws Set | 1 set | Fasten components |
-| 14 | MicroSD Card Reader | 1 | Read and manage MicroSD cards |
-| 15 | Raspberry Pi chassis host | 1 | Candidate host for the existing drive and sensor interfaces |
-
-**B. D-Robotics RDK X5**
-
-| Component | Quantity | Function |
-| :--- | :---: | :--- |
-| RDK X5 | 1 | AI processing and main system control |
-
-> **Note:** The availability of a MicroSD Card, cooling system, and an appropriate power supply must be verified separately, as they are not confirmed in the provided inventory list.
-
----
+The RDK X5, microSD, USB camera and compute power adapter were used in Stage 1. The [BOM](docs/stage2/ENGINEERING_PLAN.md#bom) lists the selected Cytron kit and Yahboom board, quantities and supplier prices.
 
 ## 6. Additional Hardware Requirements
-This list covers potential supplementary components that may need to be procured and are not confirmed as currently on hand.
 
-| Component | Purpose | Necessity |
-| :--- | :--- | :--- |
-| MicroSD Card | Operating system and data storage | Needs verification |
-| Power Supply 5V/5A for RDK X5 | Power the main compute board | Requires appropriate power source |
-| Motor Controller | Control drive motors | Check existing board first |
-| Servo Controller | Control robotic arm servos | Check existing board first |
-| Wheel Encoder | Measure wheel rotation and odometry | Recommended |
-| IMU Sensor | Measure motion, orientation, and heading | Recommended |
-| Additional Distance Sensor | Detect surrounding obstacles | Based on test results |
-| Emergency Stop | Immediately halt the system in emergencies | Highly recommended |
-| DC-DC Converter | Step-down/regulate voltage levels | Based on power design |
-| Cooling Fan / Heatsink | Thermal dissipation | Check existing accessories first |
-
-> **Note:** Before purchasing additional hardware, existing circuitry and control board capabilities must be inspected to avoid redundant procurement.
+Select the front range sensor, mounts, actuator power and protection, and independent physical motor stop as part of integration. The [engineering checks](docs/stage2/ENGINEERING_PLAN.md#integration-checks) determine whether an alternate driver or compatible motors are needed.
 
 ---
 
@@ -198,10 +146,8 @@ GuardianBot/
 │   ├── mecanum_control.py
 │   └── obstacle_avoidance.py
 │
-├── manipulation/
-│   ├── arm_control.py
-│   ├── servo_control.py
-│   └── object_pickup.py
+├── hardware/
+│   └── actuator_bridge.py
 │
 ├── monitoring/
 │   ├── event_detection.py
@@ -234,15 +180,15 @@ The Stage 3 demo is planned to show BPU detection with concurrent CPU tracking, 
 
 ## 11. Stage 2 Completion Checklist
 
-The four design documents are published in the public project repository. The remaining items are confirming open hardware and BOM details and verifying the Stage 2 community permalink and Showcase PR. Track status in the [Stage 2 checklist](docs/stage2/CHECKLIST.md).
+The four Stage 2 design documents and the [Discord update](https://discord.com/channels/1300358874280230994/1569703774304608317/1575211015329550439) were submitted. The organizer merged the [Showcase PR](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18). Open hardware verification is carried forward in the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md).
 
 ---
 
 ## 12. Project Development Direction
 GuardianBot aims to integrate three core technological pillars:
 1. **Edge AI:** Utilize the RDK X5 and its BPU for on-device image processing and environmental analysis.
-2. **Mobile Robotics:** Utilize the MasterPi platform and Mecanum Wheels for omnidirectional indoor navigation.
-3. **Robotic Manipulation:** Evaluate the arm for optional camera angle adjustment. Object handling is future work.
+2. **Mobile Robotics:** Validate supervised indoor motion on the Robo Base Mini with its four Mecanum wheels.
+3. **Event Monitoring:** Record confirmed events locally with the matching USB camera snapshot.
 
 The ultimate goal is to develop an intelligent robot capable of perceiving, analyzing, deciding, navigating, and operating safely within a home environment.
 
@@ -250,8 +196,8 @@ The ultimate goal is to develop an intelligent robot capable of perceiving, anal
 
 * **Project Name:** GuardianBot
 * **Platform:** D-Robotics RDK X5
-* **Robot Base:** MasterPi AI Vision Robot Arm with Mecanum Wheels
+* **Robot Base:** Cytron Robo Base Mini Kit for 4WD (Mecanum Wheels)
 * **Project Category:** Smart Life Robotics
-* **Development Stage:** Stage 2 — Build
+* **Development Stage:** Stage 3 — Launch
 
 > *This document serves as the Project Design & Development Plan for GuardianBot, clearly distinguishing existing hardware on hand from proposed supplementary components, as well as separating planned development capabilities from verified test results.*

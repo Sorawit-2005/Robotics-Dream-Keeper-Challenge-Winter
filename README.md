@@ -3,10 +3,11 @@
 
 **GuardianBot** is a smart mobile robotics project designed to explore the use of Edge AI, computer vision, and autonomous robotics for smart home assistance and security monitoring.
 
-The project is being developed for the **RDK Winter Challenge**, using the D-Robotics RDK X5 as its main computing platform and the MasterPi AI Vision Robot Arm as its robotic platform.
+The project is being developed for the **RDK Winter Challenge**, using the D-Robotics RDK X5 as its main computing platform and the Cytron Robo Base Mini Kit for 4WD as its chassis.
 
-> **Project Status:** Planning and system design  
-> The Stage 2 design documents are published. Hardware compatibility checks and submission tracking are in progress.
+> **Project Status:** Stage 3 integration planning
+>
+> The Stage 2 Showcase PR was merged. The December 5 hardware revision selects a direct RDK X5 to Yahboom STM32 controller link, pending hardware verification.
 
 ---
 
@@ -33,7 +34,7 @@ GuardianBot aims to develop an intelligent mobile robot that can assist with hom
 
 The robot is designed around the **D-Robotics RDK X5**, which will serve as the main computing platform for AI inference and system processing.
 
-The MasterPi platform provides the mobile chassis, Mecanum wheels, and robotic arm. These components will be integrated with the RDK X5 after hardware and software compatibility have been evaluated.
+The Robo Base Mini provides the four-wheel Mecanum chassis. A Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6 is the selected low-level chassis controller.
 
 The long-term vision is to create a mobile robotic assistant capable of patrolling designated areas, detecting environmental events, avoiding obstacles, and interacting with selected objects.
 
@@ -43,7 +44,7 @@ The long-term vision is to create a mobile robotic assistant capable of patrolli
 2. Design a mobile robot capable of navigating designated indoor areas.
 3. Develop computer vision capabilities for environmental observation and object detection.
 4. Investigate autonomous patrol and obstacle avoidance.
-5. Integrate a robotic arm for controlled object manipulation and camera angle adjustment.
+5. Validate the chassis controller and the power and stop behavior of the selected motor drive.
 6. Design a web-based dashboard for monitoring robot status and recorded events.
 7. Build a modular robotics architecture that can be expanded in future development stages.
 
@@ -56,7 +57,6 @@ The following features are planned for development:
 | AI Vision | Run person and object detection on the RDK X5 BPU and tracking on the CPU. |
 | Autonomous Patrol | Optional extension to navigate predefined waypoints after validating supervised motion and safe stopping. |
 | Forward Obstacle Stop | Use the front range sensor to stop or inhibit forward movement. |
-| Robotic Arm | Optional camera angle adjustment after hardware verification. Object pickup is future work. |
 | Event Monitoring | Capture images and timestamps when configured events are detected. |
 | Web Dashboard | Optional view of event snapshots and status. Raw camera frames stay on the robot in the baseline. |
 | System Monitoring | Monitor operational information such as patrol state and battery status, subject to hardware support. |
@@ -81,36 +81,10 @@ Its intended responsibilities include:
 
 ### Robotic Platform
 
-**MasterPi AI Vision Robot Arm**
+- **Chassis** — [Cytron Robo Base Mini Kit for 4WD](https://th.cytron.io/p-robo-base-mini-for-4wd), Double Base 4WD with Mecanum wheels.
+- **Chassis controller** — [Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6](https://th.cytron.io/p-ros-robot-control-board-v3.0-with-stm32f103rct6-for-rdk-x5). USB serial is the planned host interface.
 
-The MasterPi platform provides the robot's mechanical foundation.
-
-The available kit includes:
-
-| No. | Hardware Component | Quantity |
-|---:|---|---:|
-| 1 | MasterPi Robotic Arm | 1 |
-| 2 | Chassis Mounting Brackets | 2 |
-| 3 | Hiwonder expansion board marked TurboPi | 1 |
-| 4 | Battery Holder | 1 |
-| 5 | 3 cm × 3 cm Blocks | 3 |
-| 6 | Mecanum Wheels | 4 |
-| 7 | White Wheel Connectors | 4 |
-| 8 | TT Motors | 4 |
-| 9 | Lithium Batteries | 2 |
-| 10 | USB Cable | 1 |
-| 11 | Battery Charger | 1 |
-| 12 | Phillips Screwdriver | 1 |
-| 13 | Nuts and Screws Set | 1 |
-| 14 | MicroSD Card Reader | 1 |
-
-**Important hardware integration consideration**
-
-The assembled chassis has a Raspberry Pi under an expansion board marked TurboPi. The exact board revisions and host link to the RDK X5 are pending verification. See the [port inventory](docs/stage2/ENGINEERING_PLAN.md#port-inventory).
-
-Before connecting the hardware, the project will evaluate GPIO pin mapping, voltage levels, motor control interfaces, servo control, communication interfaces, and power requirements.
-
-Additional components may be required depending on the final integration design.
+The kit includes 3–6 V TT motors. The controller listing specifies channels for 12 V encoder motors, so the drive hardware must pass the [BOM integration checks](docs/stage2/ENGINEERING_PLAN.md#integration-checks) before those motors are connected. See the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) for power and stopping tests.
 
 ## Software and Technologies
 
@@ -131,9 +105,9 @@ Software versions, library compatibility, and supported development environments
 
 ## System Architecture
 
-The RDK X5 BPU runs person and object detection. Its CPU handles tracking, event rules and motion supervision using ROS 2. The actuator controller handles motor I/O and the controller watchdog. The physical stop acts on the motor drive inhibit or power cutoff independently of the RDK X5.
+The RDK X5 is planned to run person and object detection on the BPU and tracking, event rules and ROS 2 motion supervision on the CPU. Its actuator bridge will send motion commands directly to the Yahboom STM32 board once USB serial and motor drive are verified. The independent physical stop, command-loss behavior and forward range stop must pass bench tests before floor driving.
 
-See the [Architecture](docs/stage2/ARCHITECTURE.md) for the data flow and interfaces.
+See the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) for the proposed control path. The [Stage 2 architecture](docs/stage2/ARCHITECTURE.md) records the submitted ROS 2 design.
 
 ## How It Is Expected to Work
 
@@ -141,7 +115,7 @@ See the [Architecture](docs/stage2/ARCHITECTURE.md) for the data flow and interf
 2. The camera feeds onboard detection and tracking. A confirmed event saves a snapshot and timestamp locally.
 3. In the forward obstacle test, the front range sensor prompts the motion supervisor to stop or inhibit forward movement. Lateral and reverse tests use a cleared area.
 
-Waypoint patrol, arm-based camera adjustment, and dashboard alerts are optional extensions.
+Waypoint patrol and dashboard alerts are optional extensions.
 
 ## Development Roadmap
 
@@ -149,13 +123,14 @@ The [Roadmap](ROADMAP.md) lists the Stage 2 submission milestones and the Stage 
 
 ## Repository Structure
 
-The Stage 1 report and evidence are in `stages/state 1/`. Stage 2 deliverables are in `docs/stage2/` and the root `ROADMAP.md`. The [Engineering Plan](docs/stage2/ENGINEERING_PLAN.md#planned-github-structure) lists the planned Stage 3 directories.
+The Stage 1 report and evidence are in `stages/state 1/`. Stage 2 deliverables are in `docs/stage2/` and the root `ROADMAP.md`. The current integration plan is in `docs/stage3/`. The [Engineering Plan](docs/stage2/ENGINEERING_PLAN.md#planned-github-structure) lists the planned Stage 3 directories.
 
 ## Project Documentation
 
 - **[Stage 1 Report](stages/state%201/STAGE1_IGNITE.md)** — Board bring-up, camera test, and YOLO evidence.
 - **[Stage 2 Proposal](docs/stage2/PROJECT_PROPOSAL.md)** · [Architecture](docs/stage2/ARCHITECTURE.md) · [Engineering Plan](docs/stage2/ENGINEERING_PLAN.md)
-- **[Stage 2 Checklist](docs/stage2/CHECKLIST.md)** — Task checklist, current progress, and proposed repository layout.
+- **[Stage 2 Checklist](docs/stage2/CHECKLIST.md)** — Stage 2 tasks and proposed repository layout.
+- **[Stage 3 Integration Plan](docs/stage3/INTEGRATION_PLAN.md)** — Yahboom controller, Robo Base Mini chassis and integration tests.
 
 Additional project documentation will be maintained in the repository:
 
@@ -166,7 +141,7 @@ Additional project documentation will be maintained in the repository:
 
 ## Project Status
 
-**Current stage: Stage 2 — Build.** The Proposal, Architecture, Engineering Plan, and Roadmap are public. Hardware details, the community post, and the Showcase PR remain to be confirmed. See the [Stage 2 checklist](docs/stage2/CHECKLIST.md) for current status.
+**Current stage: Stage 3 — Launch.** The [Stage 2 Showcase PR](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) was merged. The revised chassis controller link, motor compatibility, BPU performance and integrated motion are planned Stage 3 validation work.
 
 ## Developer
 
@@ -182,7 +157,7 @@ Chalermphrakiat Sakonnakhon Province Campus
 
 ## Acknowledgements
 
-This project is developed using the D-Robotics RDK X5 platform and MasterPi robotic hardware.
+This project is developed using the D-Robotics RDK X5 platform, with Cytron chassis hardware and a Yahboom chassis controller selected for integration.
 
 Special thanks to the communities and developers who contribute to open-source robotics, AI, and computer vision technologies.
 

@@ -3,18 +3,21 @@
 - **Project Name:** GuardianBot
 - **Category:** Smart Life Robotics
 - **Compute Platform:** D-Robotics RDK X5 (Edge AI / BPU)
-- **Robot Base:** MasterPi AI Vision Robot Arm with Mecanum Wheels
+- **Robot Base:** Cytron Robo Base Mini Kit for 4WD (Double Base 4WD, Mecanum Wheels)
+- **Chassis Controller:** Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6
 - **Developer:** Sorawit Namwongsa (Computer Science, Kasetsart University Chalermphrakiat Sakonnakhon Province Campus)
 
 ---
+
+Hardware design revised December 5, 2026. The [merged Stage 2 Showcase](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) records the original configuration.
 
 ## 1. Problem Statement & Concept
 
 A fixed camera covers a single viewpoint. If furniture or a corner hides part of an indoor area, a household member may need to inspect that spot in person or install another camera. Continuous video can also make it difficult to find the moment that matters.
 
-**GuardianBot** is a mobile indoor inspection robot designed to give a household member a second viewpoint and a short record of what the robot saw. A nearby operator guides the MasterPi chassis at low speed. Its USB camera sends frames to the D-Robotics RDK X5, where the BPU runs person and object detection and the CPU tracks detections across frames. A configured event saves a timestamped snapshot locally. Separately, a front range sensor can stop forward motion if the path is blocked.
+**GuardianBot** is a mobile indoor inspection robot designed to give a household member a second viewpoint and a short record of what the robot saw. A nearby operator guides the Robo Base Mini 4WD chassis at low speed. Its USB camera sends frames to the D-Robotics RDK X5, where the BPU runs person and object detection and the CPU tracks detections across frames. A configured event saves a timestamped snapshot locally. Separately, a front range sensor can stop forward motion if the path is blocked.
 
-The Stage 3 baseline demonstrates supervised movement, local AI and event capture, and a controlled forward stop. Waypoint patrol, arm-based camera inspection, and dashboard alerts are optional extensions.
+The Stage 3 baseline demonstrates supervised movement, local AI and event capture, and a controlled forward stop. Waypoint patrol and dashboard alerts are optional extensions.
 
 ## 2. Operating Scenario & Constraints
 
@@ -23,7 +26,7 @@ The representative demo takes place on a level indoor floor in a clear hallway o
 - **Operating area:** Use a dry, flat floor under suitable indoor lighting. Verify wheel clearance and keep people clear of the robot's motion path.
 - **Movement:** Forward approach is the obstacle-stop test. Test lateral or reverse movement separately in a cleared area because the front range sensor covers the forward direction.
 - **Privacy:** Process raw frames on the robot. Keep event snapshots and metadata local for the baseline demo. Person detection identifies a class, without identifying individuals.
-- **Hardware readiness:** Enable drive only after verifying the controller, front range sensor, power supply, and stop behavior. The arm stays out of the baseline scope. Its kit revision and joint count are pending verification.
+- **Hardware readiness:** Enable drive only after verifying the controller, front range sensor, power supply, and stop behavior. Use a fixed camera mount for the baseline.
 
 ## 3. Intended Users & Interaction Model
 
@@ -35,46 +38,27 @@ The primary user is a household member or family caregiver who wants to check a 
 
 ## 4. Hardware Compatibility & Power Architecture
 
-- **Hardware Compatibility:**
-  - The RDK X5 will operate as the primary computing platform, while the MasterPi expansion board will provide low-level hardware control where compatible.
-  - Communication interfaces, motor drivers, servo controllers, and electrical compatibility must be verified before hardware integration.
-  - The MasterPi expansion board is originally designed for Raspberry Pi platforms.
-  - Direct compatibility with the RDK X5 has not yet been confirmed.
-
-- Hardware interfaces and control protocols will be inspected before integration.
-- The first integration option is to retain the installed Raspberry Pi and TurboPi-marked expansion board for chassis I/O, with a verified link to the RDK X5. A compatible external controller is the fallback.
-
-- **Power Distribution Design**
-  The power system will provide separate regulated power paths for the computing platform and high-current actuators.
-
-- RDK X5: Dedicated regulated 5V power supply capable of delivering 5A.
-- Motors: Dedicated motor power path compatible with the motor driver.
-- Servos: Dedicated regulated servo power supply based on servo voltage and peak current requirements.
-
-The power system will include appropriate voltage regulation, current protection, and common signal grounding where required.
-All power connections will be verified before hardware integration.
+- **Chassis and controller.** The selected base is the Cytron Robo Base Mini Kit for 4WD, Double Base 4WD (Mecanum Wheels). The RDK X5 hosts ROS 2 and sends drive commands directly to the Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6. USB serial is the planned link. The connector, firmware and command behavior are pending verification.
+- **Motor interface.** Cytron rates the included TT motors at 3–6 V, while its Yahboom listing specifies motor channels for 12 V encoder motors. Verify the electrical and firmware compatibility before connecting any kit motor. If compatibility cannot be confirmed, select a rated driver or compatible motors as described in the [Engineering Plan](ENGINEERING_PLAN.md#integration-checks).
+- **Power distribution.** Use a dedicated regulated USB-C 5 V / 5 A supply for the RDK X5. Select the separate actuator supply and wiring after confirming the driver and motor ratings. Use an independent physical drive inhibit or power cutoff.
 
 ## 5. Software & Communication Architecture
 
-- **Software Architecture:**
-  The software system will use Python and ROS 2 to organize AI perception, navigation, motor control, robotic arm control, and event monitoring.
+- Python and ROS 2 coordinate perception, event logging, motion supervision and the hardware bridge on the RDK X5. The bridge sends bounded commands to the Yahboom controller over the planned USB serial link. See the [architecture](ARCHITECTURE.md#ros-2-node-graph) for the ROS 2 interfaces.
 
-  The RDK X5 will communicate with the MasterPi controller through a verified hardware communication interface.
-  The communication protocol and ROS 2 hardware interface will be determined after inspecting the MasterPi expansion board.
+**Navigation Strategy**
 
-  **Navigation Strategy**
-
-  - **Stage 3 baseline:** The operator drives the robot at low speed in a controlled indoor area. The front range sensor can stop forward motion when an obstacle blocks the path.
-  - **Optional waypoint patrol:** Once supervised movement and the stop interlock pass testing, evaluate autonomous travel between marked indoor checkpoints. Use calibrated odometry or another validated position estimate for control, and measure the final stop position against a floor reference. Pause patrol if the position estimate becomes unreliable or the path is blocked.
-  - **Future work:** LiDAR SLAM and autonomous map generation.
+- **Stage 3 baseline:** The operator drives the robot at low speed in a controlled indoor area. The front range sensor can stop forward motion when an obstacle blocks the path.
+- **Optional waypoint patrol:** Once supervised movement and the stop interlock pass testing, evaluate autonomous travel between marked indoor checkpoints. Use calibrated odometry or another validated position estimate for control, and measure the final stop position against a floor reference. Pause patrol if the position estimate becomes unreliable or the path is blocked.
+- **Future work:** LiDAR SLAM and autonomous map generation.
 
 ## 6. Project Scope
 
 | Priority | Features |
 | --- | --- |
 | Stage 3 baseline | Onboard person and selected object detection, tracking, local event logging, supervised Mecanum movement, and front obstacle stop |
-| Optional extensions | Autonomous waypoint patrol, arm-based camera angle adjustment, dashboard, and remote notifications |
-| Future work | Object pickup, LiDAR SLAM, and fall detection |
+| Optional extensions | Autonomous waypoint patrol, dashboard, and remote notifications |
+| Future work | Camera articulation, object pickup, LiDAR SLAM, and fall detection |
 
 ## 7. Core Capabilities
 
@@ -88,7 +72,7 @@ All power connections will be verified before hardware integration.
 
 GuardianBot takes the detector beyond drawing boxes on a live image. The operator can bring the camera to a different viewpoint using the Mecanum chassis. On-device detection and tracking turn a sustained observation into a timestamped record the operator can review after the inspection. The front range sensor serves a separate purpose by protecting forward movement while the robot changes viewpoints.
 
-The distinguishing contribution is the integration of mobile inspection, on-device AI, local event capture, and controlled stopping in one indoor workflow. If validated later, waypoint patrol and arm-based camera adjustment can extend how the robot reaches and inspects a viewpoint.
+The distinguishing contribution is the integration of mobile inspection, on-device AI, local event capture, and controlled stopping in one indoor workflow. If validated later, waypoint patrol can extend how the robot reaches inspection viewpoints.
 
 ## 9. Measurable Success Targets (KPIs)
 
