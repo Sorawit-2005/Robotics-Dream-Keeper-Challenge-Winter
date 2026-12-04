@@ -2,27 +2,59 @@
 
 **Developer:** Sorawit Namwongsa, Kasetsart University Chalermphrakiat Sakon Nakhon Province Campus
 
-**Platform:** D-Robotics RDK X5 with D-Robotics Ubuntu 22.04 and a USB camera
+**Platform:** D-Robotics RDK X5, RDK OS 3.2.3 (Ubuntu 22.04), and a USB camera
 
 ## Challenge 1 — Board Bring-Up
 
-The RDK X5 system image was flashed to a microSD card according to the project notes. The board booted and accepted SSH commands from the development PC over Wi-Fi using Bitvise SSH Client.
+The project notes record that the RDK X5 system image was written to a microSD card. The board booted and accepted SSH commands from the development PC over Wi-Fi using Bitvise SSH Client.
+
+On December 4, 2026, `cat /etc/version` returned `3.2.3`. From the board's SSH session, `hostname` returned `ubuntu` and the HTTPS request to GitHub returned `HTTP/2 200`, confirming internet access from the board.
+
+```bash
+cat /etc/version
+hostname
+curl -fIL --max-time 15 https://github.com
+```
 
 - [Booted D-Robotics desktop](Challenge%201%20%E2%80%94%20Board%20Bring-Up/board_bringup.png.png)
 - [Active SSH session and terminal output](Challenge%201%20%E2%80%94%20Board%20Bring-Up/challenge1_ssh_connection.png.jpg)
+- [Installed RDK OS version](Challenge%201%20%E2%80%94%20Board%20Bring-Up/rdk_os_version.png)
+- [Internet access from the RDK X5 SSH session](Challenge%201%20%E2%80%94%20Board%20Bring-Up/rdk_x5_internet_check.png)
 
-Evidence to add: successful flash screen or log, image build and flashing tool used, and confirmation of internet access from the board.
+The original flashing tool, image filename, and a screenshot or log of the successful flash are still unverified.
+
+## Stage 1 Setup
+
+The following versions were verified on the RDK X5 on December 4, 2026.
+
+| Component | Installed version |
+| --- | --- |
+| Python | `3.10.12` |
+| FFmpeg (`ffplay`) | `4.4.2-0ubuntu0.22.04.1` |
+| Ultralytics | `8.4.208` |
+| PyTorch (`torch`) | `2.14.1` |
+
+- [Dependency version checks](Challenge%203%20%E2%80%94%20First%20AI%20Task/dependency_versions.png)
+- [FFmpeg installation in the APT history](Challenge%202%20%E2%80%94%20Sensor%20Explorer/ffmpeg_apt_history.png)
+
+The APT history records this FFmpeg installation command. The local proxy is part of the recorded installation environment.
+
+```bash
+apt-get -y -o Acquire::http::Proxy=http://localhost:3142 --no-install-recommends install ffmpeg
+```
+
+The installed versions of Ultralytics and PyTorch were verified with `python3 -m pip show ultralytics torch`. Their original installation commands and the steps for installing both packages on a fresh system still need verification.
 
 ## Challenge 2 — Sensor Explorer
 
-The USB camera was available through V4L2 at `/dev/video0`. The `cheese` preview showed a graphics driver error. The camera was then previewed through FFmpeg's `ffplay`:
+The USB camera was available through V4L2 at `/dev/video0`. The initial `cheese` test failed to provide a usable preview. The camera was then previewed through FFmpeg's `ffplay`:
 
 ```bash
 ffplay -f v4l2 -input_format mjpeg -video_size 640x480 /dev/video0 -loglevel quiet
 ```
 
 - [Working USB camera image](Challenge%202%20%E2%80%94%20Sensor%20Explorer/sensor_camera_live.jpg.png)
-- [Initial camera preview error](Challenge%202%20%E2%80%94%20Sensor%20Explorer/challenge2_camera_error.jpg.png)
+- [Mesa `vs-drm` driver messages shown during the `ffplay` test](Challenge%202%20%E2%80%94%20Sensor%20Explorer/challenge2_camera_error.jpg.png)
 
 ## Challenge 3 — First AI Task
 
@@ -37,17 +69,15 @@ The log identifies the runtime as CPU on aarch64 and reports roughly 1.6 seconds
 - [YOLO detection output](Challenge%203%20%E2%80%94%20First%20AI%20Task/yolov8n_detection_result.jpg.png)
 - [YOLO command and runtime log](Challenge%203%20%E2%80%94%20First%20AI%20Task/yolov8n_terminal_log.jpg.png)
 
-## When the board is available again
-
-- The original successful flash screen was not captured. Look for a log from the original tool and record the tool and image used. If no log remains, ask the organizers whether the boot and SSH evidence can be accepted as an alternative.
-- From the RDK X5 SSH session, run `hostname` and `curl -I --max-time 15 https://github.com`. Capture the terminal response from GitHub with the SSH session visible. Save it with the Challenge 1 evidence.
-
 ## Submission checklist
 
 - [x] Collect evidence for active SSH, a working USB camera, and one AI workload.
-- [ ] Add successful flash evidence and record proof of internet access.
-- [ ] Record the tested installation commands and dependency versions for FFmpeg, Ultralytics, and PyTorch.
-- [ ] Verify RDK Studio activation and add the permalink to the Stage 1 check-in in the personal Discord challenge thread.
-- [ ] Verify the Showcase PR and review status in the official repository.
+- [x] Record the installed RDK OS version and verify internet access from the board.
+- [x] Record dependency versions and the FFmpeg installation command from APT history.
+- [x] Verify that [Showcase PR #18](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) was merged. The [official project profile](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Sorawit-Project-GuardianBot.md) records Stage 1 as completed (RDK Explorer).
+- [ ] Find the original flashing tool, image filename, and successful flash evidence, or confirm with the organizers whether boot and SSH evidence are acceptable.
+- [ ] Verify the installation steps for Ultralytics and PyTorch on a fresh system.
+- [ ] Add the permalink to the Stage 1 check-in in the personal Discord challenge thread.
+- [ ] Verify RDK Studio activation for the registration checklist.
 
 [Official Stage 1 requirements](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/stages/stage1-ignite.md)
