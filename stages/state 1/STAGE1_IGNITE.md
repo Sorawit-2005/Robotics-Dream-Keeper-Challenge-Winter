@@ -43,7 +43,25 @@ The APT history records this FFmpeg installation command. The local proxy is par
 apt-get -y -o Acquire::http::Proxy=http://localhost:3142 --no-install-recommends install ffmpeg
 ```
 
-The installed versions of Ultralytics and PyTorch were verified with `python3 -m pip show ultralytics torch`. Their original installation commands and the steps for installing both packages on a fresh system still need verification.
+The original Ultralytics and PyTorch installation commands were not recovered. On December 5, 2026, the following installation was verified in a new Python virtual environment on the existing RDK OS 3.2.3 image.
+
+```bash
+stage1_test_dir=$(mktemp -d "$HOME/guardianbot-stage1-test.XXXXXX")
+python3 -m venv "$stage1_test_dir/venv"
+source "$stage1_test_dir/venv/bin/activate"
+
+python -m pip install --no-cache-dir \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --extra-index-url https://pypi.org/simple \
+  "torch==2.14.1+cpu" "torchvision==0.29.1+cpu"
+python -m pip install --no-cache-dir "ultralytics==8.4.208"
+python -m pip check
+yolo version
+```
+
+The dependency check reported no broken requirements, and the YOLO CLI reported Ultralytics `8.4.208`. A fresh RDK OS installation has not been tested.
+
+- [Installation and dependency check in the new virtual environment](Challenge%203%20%E2%80%94%20First%20AI%20Task/venv_install_check.png)
 
 ## Challenge 2 — Sensor Explorer
 
@@ -58,7 +76,7 @@ ffplay -f v4l2 -input_format mjpeg -video_size 640x480 /dev/video0 -loglevel qui
 
 ## Challenge 3 — First AI Task
 
-The selected on-board AI workload was YOLOv8n object detection. It produced labeled detection boxes from the USB camera.
+The selected on-board AI workload was YOLOv8n object detection. The original test used the Ultralytics CLI and the `yolov8n.pt` weights to produce labeled detection boxes from the USB camera.
 
 ```bash
 yolo predict model=yolov8n.pt source=0 show=True
@@ -69,6 +87,18 @@ The log identifies the runtime as CPU on aarch64 and reports roughly 1.6 seconds
 - [YOLO detection output](Challenge%203%20%E2%80%94%20First%20AI%20Task/yolov8n_detection_result.jpg.png)
 - [YOLO command and runtime log](Challenge%203%20%E2%80%94%20First%20AI%20Task/yolov8n_terminal_log.jpg.png)
 
+### Reproduction in the new virtual environment
+
+From the SSH terminal, the board ran YOLOv8n using the existing `yolov8n.pt` weights and the USB camera.
+
+```bash
+yolo predict model="$HOME/yolov8n.pt" source=0 device=cpu show=False save=False
+```
+
+The log confirmed PyTorch `2.14.1+cpu` on aarch64 and detections for people, a cat, and a laptop. The visible sample shows about 1.56–1.63 seconds of inference per frame, equivalent to roughly 0.6 frames per second based on inference latency alone. The camera reported a 30 FPS input stream. The live preview with detection boxes was also observed on the monitor connected to the RDK X5.
+
+- [YOLOv8n USB camera run in the new virtual environment](Challenge%203%20%E2%80%94%20First%20AI%20Task/venv_yolov8n_usb_log.png)
+
 ## Submission checklist
 
 - [x] Collect evidence for active SSH, a working USB camera, and one AI workload.
@@ -76,7 +106,7 @@ The log identifies the runtime as CPU on aarch64 and reports roughly 1.6 seconds
 - [x] Record dependency versions and the FFmpeg installation command from APT history.
 - [x] Verify that [Showcase PR #18](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) was merged. The [official project profile](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Sorawit-Project-GuardianBot.md) records Stage 1 as completed (RDK Explorer).
 - [ ] Find the original flashing tool, image filename, and successful flash evidence, or confirm with the organizers whether boot and SSH evidence are acceptable.
-- [ ] Verify the installation steps for Ultralytics and PyTorch on a fresh system.
+- [x] Verify Ultralytics and PyTorch installation and the YOLOv8n camera run in a fresh Python virtual environment on the RDK X5.
 - [x] Link the [Stage 1 Discord check-in](https://discord.com/channels/1300358874280230994/1569703774304608317/1569739961228591124) in the personal challenge thread.
 - [x] Verify RDK Studio activation for the registration checklist. The Windows client was installed, signed in to D-Robotics, and opened Agent Workspace on December 5, 2026.
 
