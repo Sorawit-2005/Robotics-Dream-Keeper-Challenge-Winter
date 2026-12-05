@@ -6,7 +6,7 @@
 
 ## Challenge 1 — Board Bring-Up
 
-The project notes record that the RDK X5 system image was written to a microSD card. The board booted and accepted SSH commands from the development PC over Wi-Fi using Bitvise SSH Client.
+The instructor prepared the RDK X5 before handing it over. During Stage 1, the board booted from the existing microSD card and accepted SSH commands from the development PC over Wi-Fi using Bitvise SSH Client.
 
 On December 4, 2026, `cat /etc/version` returned `3.2.3`. From the board's SSH session, `hostname` returned `ubuntu` and the HTTPS request to GitHub returned `HTTP/2 200`, confirming internet access from the board.
 
@@ -21,7 +21,7 @@ curl -fIL --max-time 15 https://github.com
 - [Installed RDK OS version](Challenge%201%20%E2%80%94%20Board%20Bring-Up/rdk_os_version.png)
 - [Internet access from the RDK X5 SSH session](Challenge%201%20%E2%80%94%20Board%20Bring-Up/rdk_x5_internet_check.png)
 
-The original flashing tool, image filename, and a screenshot or log of the successful flash are still unverified.
+On December 5, 2026, the instructor shared the RDK X5 documentation and pointed to [Rufus](https://rufus.ie/en/). The [D-Robotics flashing guide](https://developer.d-robotics.cc/rdk_x_doc/en/Quick_start/system-burn/burn-sd-card#use-rufus) documents Rufus as a Windows option for writing an image to a microSD card. The tool and image filename used for the original card still need confirmation, and a screenshot or log from that flash is still missing.
 
 ## Stage 1 Setup
 
@@ -105,7 +105,7 @@ The log confirmed PyTorch `2.14.1+cpu` on aarch64 and detections for people, a c
 - [x] Record the installed RDK OS version and verify internet access from the board.
 - [x] Record dependency versions and the FFmpeg installation command from APT history.
 - [x] Verify that [Showcase PR #18](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) was merged. The [official project profile](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/blob/main/projects/Sorawit-Project-GuardianBot.md) records Stage 1 as completed (RDK Explorer).
-- [ ] Find the original flashing tool, image filename, and successful flash evidence, or confirm with the organizers whether boot and SSH evidence are acceptable.
+- [ ] Confirm the tool and image filename used for the original microSD card and collect successful-flash evidence, or confirm with the organizers whether the existing boot and SSH evidence is acceptable.
 - [x] Verify Ultralytics and PyTorch installation and the YOLOv8n camera run in a fresh Python virtual environment on the RDK X5.
 - [x] Link the [Stage 1 Discord check-in](https://discord.com/channels/1300358874280230994/1569703774304608317/1569739961228591124) in the personal challenge thread.
 - [x] Verify RDK Studio activation for the registration checklist. The Windows client was installed, signed in to D-Robotics, and opened Agent Workspace on December 5, 2026.
