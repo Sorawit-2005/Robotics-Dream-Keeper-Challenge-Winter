@@ -3,11 +3,11 @@
 
 **GuardianBot** is a smart mobile robotics project designed to explore the use of Edge AI, computer vision, and autonomous robotics for smart home assistance and security monitoring.
 
-The project is being developed for the **RDK Winter Challenge**, using the D-Robotics RDK X5 as its main computing platform and the Cytron Robo Base Mini Kit for 4WD as its chassis.
+The project is being developed for the **RDK Winter Challenge**, using the D-Robotics RDK X5 and Logitech B525 USB webcam for onboard vision.
 
-> **Project Status:** Stage 3 integration planning
+> **Project Status:** Stage 3 integration
 >
-> The Stage 2 Showcase PR was merged. The December 5 hardware revision selects a direct RDK X5 to Yahboom STM32 controller link, pending hardware verification.
+> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. The two trained YOLO11n modes achieved 7.10 and 7.41 FPS in separate live runs. The fallback video shows the December 11 YOLOv8n recording. The drivetrain is assembled and its Yahboom power alarm is under diagnosis. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
 
 ---
 
@@ -24,6 +24,7 @@ The project is being developed for the **RDK Winter Challenge**, using the D-Rob
 - [Repository Structure](#repository-structure)
 - [Project Documentation](#project-documentation)
 - [Project Status](#project-status)
+- [License](#license)
 - [Developer](#developer)
 
 ---
@@ -34,7 +35,7 @@ GuardianBot aims to develop an intelligent mobile robot that can assist with hom
 
 The robot is designed around the **D-Robotics RDK X5**, which will serve as the main computing platform for AI inference and system processing.
 
-The Robo Base Mini provides the four-wheel Mecanum chassis. A Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6 is the selected low-level chassis controller.
+The proposed drive uses two 20GP encoder motors and a Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6. The Cytron Robo Base Mini is the primary chassis, pending fit verification. The PrinceBot Kit7 is the backup.
 
 The long-term vision is to create a mobile robotic assistant capable of patrolling designated areas, detecting environmental events, avoiding obstacles, and interacting with selected objects.
 
@@ -81,10 +82,16 @@ Its intended responsibilities include:
 
 ### Robotic Platform
 
-- **Chassis** — [Cytron Robo Base Mini Kit for 4WD](https://th.cytron.io/p-robo-base-mini-for-4wd), Double Base 4WD with Mecanum wheels.
+- **Camera** — Logitech B525 USB webcam, tested at 640×480 MJPEG.
+- **Primary chassis** — Cytron Robo Base Mini, on hand and pending fit verification.
+- **Backup chassis** — PrinceBot Kit7, on hand.
+- **Drive motors** — Two PrinceBot Shop 20GP encoder motors, 12 V nominal, 1:19, for the proposed two-wheel differential drive.
+- **Drive wheels** — One pair of PrinceBot Shop aluminum wheels with high-grip silicone tires, 33 × 20 mm with a 3 mm bore.
 - **Chassis controller** — [Yahboom ROS Robot Control Board V3.0 with STM32F103RCT6](https://th.cytron.io/p-ros-robot-control-board-v3.0-with-stm32f103rct6-for-rdk-x5). USB serial is the planned host interface.
 
-The kit includes 3–6 V TT motors. The controller listing specifies channels for 12 V encoder motors, so the drive hardware must pass the [BOM integration checks](docs/stage2/ENGINEERING_PLAN.md#integration-checks) before those motors are connected. See the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) for power and stopping tests.
+- **Drive battery** — Mystery LiPo 3S, 11.1 V nominal, 2,200 mAh, 45C. Confirm the Yahboom input limit at the pack's full-charge voltage of 12.6 V. The RDK X5 uses a separate USB-C 5 V / 5 A supply path.
+
+See the [current BOM](docs/stage2/ENGINEERING_PLAN.md#bom) and [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) for fit, wiring, power and stopping tests.
 
 ## Software and Technologies
 
@@ -107,13 +114,13 @@ Software versions, library compatibility, and supported development environments
 
 The RDK X5 is planned to run person and object detection on the BPU and tracking, event rules and ROS 2 motion supervision on the CPU. Its actuator bridge will send motion commands directly to the Yahboom STM32 board once USB serial and motor drive are verified. The independent physical stop, command-loss behavior and forward range stop must pass bench tests before floor driving.
 
-See the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) for the proposed control path. The [Stage 2 architecture](docs/stage2/ARCHITECTURE.md) records the submitted ROS 2 design.
+See the [Stage 3 integration plan](docs/stage3/INTEGRATION_PLAN.md) for the proposed control path. The [architecture](docs/stage2/ARCHITECTURE.md) shows the revised ROS 2 design.
 
 ## How It Is Expected to Work
 
 1. A nearby operator guides the robot at low speed to inspect a different viewpoint.
 2. The camera feeds onboard detection and tracking. A confirmed event saves a snapshot and timestamp locally.
-3. In the forward obstacle test, the front range sensor prompts the motion supervisor to stop or inhibit forward movement. Lateral and reverse tests use a cleared area.
+3. In the forward obstacle test, the front range sensor prompts the motion supervisor to stop or inhibit forward movement. Heading changes and reverse tests use a cleared area.
 
 Waypoint patrol and dashboard alerts are optional extensions.
 
@@ -130,7 +137,7 @@ The Stage 1 report and evidence are in `stages/state 1/`. Stage 2 deliverables a
 - **[Stage 1 Report](stages/state%201/STAGE1_IGNITE.md)** — Board bring-up, camera test, and YOLO evidence.
 - **[Stage 2 Proposal](docs/stage2/PROJECT_PROPOSAL.md)** · [Architecture](docs/stage2/ARCHITECTURE.md) · [Engineering Plan](docs/stage2/ENGINEERING_PLAN.md)
 - **[Stage 2 Checklist](docs/stage2/CHECKLIST.md)** — Stage 2 tasks and proposed repository layout.
-- **[Stage 3 Integration Plan](docs/stage3/INTEGRATION_PLAN.md)** — Yahboom controller, Robo Base Mini chassis and integration tests.
+- **[Stage 3 Integration Plan](docs/stage3/INTEGRATION_PLAN.md)** — Current hardware, BPU measurements and integration tests.
 
 Additional project documentation will be maintained in the repository:
 
@@ -141,7 +148,11 @@ Additional project documentation will be maintained in the repository:
 
 ## Project Status
 
-**Current stage: Stage 3 — Launch.** The [Stage 2 Showcase PR](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) was merged. The revised chassis controller link, motor compatibility, BPU performance and integrated motion are planned Stage 3 validation work.
+**Current stage — Stage 3 Launch.** On December 12, the two trained YOLO11n modes ran live on the stationary RDK X5 bench with BPU inference, CPU tracking and ROS 2. The complete pipelines processed 7.10 FPS in 2026 mode and 7.41 FPS in v3-7 mode. The Yahboom link, motor compatibility and integrated motion are pending. [December 12 benchmark](docs/stage3/INTEGRATION_PLAN.md#december-12-live-yolo11n)
+
+## License
+
+Original GuardianBot software is licensed under [AGPL-3.0-only](LICENSE). Third-party components retain their original notices and terms. See [license scope and third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Developer
 
@@ -157,7 +168,7 @@ Chalermphrakiat Sakonnakhon Province Campus
 
 ## Acknowledgements
 
-This project is developed using the D-Robotics RDK X5 platform, with Cytron chassis hardware and a Yahboom chassis controller selected for integration.
+This project is developed using the D-Robotics RDK X5 platform, with chassis kits from Cytron and PrinceBot and a Yahboom controller selected for integration.
 
 Special thanks to the communities and developers who contribute to open-source robotics, AI, and computer vision technologies.
 

@@ -1,0 +1,56 @@
+[BPU_PLAT]BPU Platform Version(1.3.6)!
+[HBRT] set log level as 0. version = 3.15.55.0
+[DNN] Runtime version = 1.24.5_(3.15.55 HBRT)
+[A][DNN][packed_model.cpp:247][Model](2026-12-12,18:53:44.116.591) [HorizonRT] The model builder version = 1.24.3
+Backend: BPU via pyeasy_dnn, model: guardianbot-yolo11n-v3-7-x5_bayese_640x640_nv12.bin
+ROS 2 track topic: /guardianbot/bench/tracks (std_msgs/String)
+Camera: /dev/v4l/by-id/usb-046d_B525_HD_Webcam_[usb-serial]-video-index0, negotiated 640x480 'MJPG' at 15 FPS
+RUN START: BPU YOLO11n v3-7 + CPU tracking
+Saved confirmed event: <rdk-home>/guardianbot-yolo11n-v3-7.hDwTsw/detection-event.jpg
+Processed: 482 frames in 65.05 s (7.41 FPS)
+BPU forward: p50 8.4 ms, p95 8.7 ms
+CPU tracking: p50 0.1 ms, p95 0.2 ms
+Frames with confirmed tracks: 4; peak visible tracks: 1
+Event snapshot: <rdk-home>/guardianbot-yolo11n-v3-7.hDwTsw/detection-event.jpg
+ROS messages: 482
+
+--- Clip metadata ---
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "width": 640,
+            "height": 480,
+            "duration": "65.100000",
+            "nb_frames": "651"
+        }
+    ]
+}
+
+--- Confirmed event metadata ---
+{
+  "frame": 142,
+  "capture_unix_ns": 1797072844892001360,
+  "tracks": [
+    {
+      "id": 2,
+      "xyxy_px": [
+        203,
+        12,
+        297,
+        467
+      ],
+      "class_id": 1,
+      "label": "Knife"
+    }
+  ],
+  "model": "BPU YOLO11n v3-7",
+  "variant": "v3-7"
+}
+
+--- ROS 2 independent subscriber ---
+data: '{"frame": 1, "capture_unix_ns": 1797072826004054225, "tracks": [], "model": "BPU YOLO11n v3-7", "variant": "v3-7"}'
+---
+{"frame": 332, "capture_unix_ns": 1797072870339770243, "tracks": [{"id": 5, "xyxy_px": [253, 176, 497, 264], "class_id": 2, "label": "Rifle"}], "model": "BPU YOLO11n v3-7", "variant": "v3-7"}

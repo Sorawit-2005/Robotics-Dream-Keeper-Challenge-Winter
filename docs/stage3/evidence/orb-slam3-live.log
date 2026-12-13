@@ -1,0 +1,255 @@
+
+=== RDK X5 system ===
+aarch64
+3.2.3
+               total        used        free      shared  buff/cache   available
+Mem:           6.9Gi       767Mi       5.0Gi        11Mi       1.2Gi       6.1Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        57G  8.9G   46G  17% /
+
+=== ORB-SLAM3 monocular test (--live) ===
+Results directory: <rdk-home>/guardianbot-orb-slam3-work/test.xoqxc5
+Live V4L2 MJPEG: 640x480, reported input rate 15 FPS
+
+ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+This program comes with ABSOLUTELY NO WARRANTY;
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE.txt.
+
+Input sensor was set to: Monocular
+Loading settings from <rdk-home>/guardianbot-orb-slam3/TUM3.yaml
+Camera1.k3 optional parameter does not exist...
+	-Loaded camera 1
+Camera.newHeight optional parameter does not exist...
+Camera.newWidth optional parameter does not exist...
+	-Loaded image info
+	-Loaded ORB settings
+Viewer.imageViewScale optional parameter does not exist...
+	-Loaded viewer settings
+System.LoadAtlasFromFile optional parameter does not exist...
+System.SaveAtlasToFile optional parameter does not exist...
+	-Loaded Atlas settings
+System.thFarPoints optional parameter does not exist...
+	-Loaded misc parameters
+----------------------------------
+SLAM settings:
+	-Camera 1 parameters (Pinhole): [ 535.4 539.2 320.1 247.6 ]
+	-Camera 1 distortion parameters: [  0 0 0 0 ]
+	-Original image size: [ 640 , 480 ]
+	-Current image size: [ 640 , 480 ]
+	-Sequence FPS: 30
+	-Features per image: 1000
+	-ORB scale factor: 1.2
+	-ORB number of scales: 8
+	-Initial FAST threshold: 20
+	-Min FAST threshold: 7
+
+
+Loading ORB Vocabulary. This could take a while...
+Vocabulary loaded!
+
+Initialization of Atlas from scratch
+Creation of new map with id: 0
+Creation of new map with last KF id: 0
+Seq. Name:
+There are 1 cameras in the atlas
+Camera 0 is pinhole
+Runner PID: 10398
+Continuous live: press Ctrl+C in the launching terminal to stop.
+
+(guardianbot_mono_video:10398): dbind-WARNING **: 18:55:50.899: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Starting the Viewer
+Progress: 30 frames, 0 poses, state 1, 4.76868 FPS
+First KF:0; Map init KF:0
+New Map created with 228 points
+Progress: 60 frames, 15 poses, state 2, 5.09757 FPS
+Progress: 90 frames, 45 poses, state 2, 5.6979 FPS
+Progress: 120 frames, 75 poses, state 2, 6.05694 FPS
+Progress: 150 frames, 105 poses, state 2, 6.29431 FPS
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Relocalized!!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Progress: 180 frames, 113 poses, state 3, 6.46742 FPS
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Creation of new map with id: 1
+Stored map with ID: 0
+Creation of new map with last KF id: 32
+First KF:32; Map init KF:32
+New Map created with 374 points
+Progress: 210 frames, 135 poses, state 2, 6.55447 FPS
+TRACK_REF_KF: Less than 15 matches!!
+Fail to track local map!
+SYSTEM-> Reseting active map in monocular case
+LM: Active map reset recieved
+LM: Active map reset, waiting...
+LM: Reseting current map in Local Mapping...
+LM: End reseting Local Mapping...
+LM: Reset free the mutex
+LM: Active map reset, Done!!!
+mnFirstFrameId = 45
+mnInitialFrameId = 187
+0 Frames set to lost
+First KF:41; Map init KF:32
+New Map created with 74 points
+Progress: 240 frames, 140 poses, state 2, 6.62985 FPS
+TRACK_REF_KF: Less than 15 matches!!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Progress: 270 frames, 155 poses, state 3, 6.71141 FPS
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Creation of new map with id: 2
+Stored map with ID: 1
+Creation of new map with last KF id: 52
+Progress: 300 frames, 155 poses, state 1, 6.69094 FPS
+First KF:52; Map init KF:52
+New Map created with 72 points
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Progress: 330 frames, 165 poses, state 3, 6.72609 FPS
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+SYSTEM-> Reseting active map in monocular case
+LM: Active map reset recieved
+LM: Active map reset, waiting...
+LM: Reseting current map in Local Mapping...
+LM: End reseting Local Mapping...
+LM: Reset free the mutex
+LM: Active map reset, Done!!!
+mnFirstFrameId = 45
+mnInitialFrameId = 279
+0 Frames set to lost
+First KF:60; Map init KF:52
+New Map created with 339 points
+Progress: 360 frames, 176 poses, state 2, 6.55822 FPS
+TRACK_REF_KF: Less than 15 matches!!
+Fail to track local map!
+SYSTEM-> Reseting active map in monocular case
+LM: Active map reset recieved
+LM: Active map reset, waiting...
+LM: Reseting current map in Local Mapping...
+LM: End reseting Local Mapping...
+LM: Reset free the mutex
+LM: Active map reset, Done!!!
+mnFirstFrameId = 45
+mnInitialFrameId = 338
+0 Frames set to lost
+Progress: 390 frames, 201 poses, state 1, 6.62632 FPS
+Progress: 420 frames, 201 poses, state 1, 6.66887 FPS
+Progress: 450 frames, 201 poses, state 1, 6.71757 FPS
+Progress: 480 frames, 201 poses, state 1, 6.71305 FPS
+First KF:68; Map init KF:60
+New Map created with 149 points
+TRACK_REF_KF: Less than 15 matches!!
+Fail to track local map!
+SYSTEM-> Reseting active map in monocular case
+LM: Active map reset recieved
+LM: Active map reset, waiting...
+LM: Reseting current map in Local Mapping...
+LM: End reseting Local Mapping...
+LM: Reset free the mutex
+LM: Active map reset, Done!!!
+mnFirstFrameId = 45
+mnInitialFrameId = 385
+0 Frames set to lost
+Progress: 510 frames, 211 poses, state 1, 6.73092 FPS
+First KF:72; Map init KF:68
+New Map created with 161 points
+Progress: 540 frames, 226 poses, state 2, 6.72847 FPS
+Progress: 570 frames, 256 poses, state 2, 6.76348 FPS
+Progress: 600 frames, 286 poses, state 2, 6.79509 FPS
+TRACK_REF_KF: Less than 15 matches!!
+Fail to track local map!
+Fail to track local map!
+Relocalized!!
+Progress: 630 frames, 314 poses, state 2, 6.82522 FPS
+Stop reason: signal
+Processed frames: 644
+Frames with valid pose: 328
+Valid-pose fraction: 50.93%
+Processing time: 94.19 s
+Processing throughput: 6.84 FPS
+TrackMonocular: p50 93.33 ms, p95 209.54 ms
+SLAM startup: 35.55 s
+Viewer joined
+Shutdown
+SLAM shutdown returned
+
+Saving keyframe trajectory to KeyFrameTrajectory.txt ...
+Shutdown and output time: 0.06 s
+Runner exit status: 0
+
+=== Output verification ===
+  645 FrameStatus.csv
+  329 TrackedFrames.txt
+  974 total
+28 KeyFrameTrajectory.txt
+ORB-SLAM3 run complete in <rdk-home>/guardianbot-orb-slam3-work/test.xoqxc5

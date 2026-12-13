@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>GuardianBot · แผงควบคุมจำลอง</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>GuardianBot</span>
+        <span class="sim-tag">โหมดจำลอง</span>
+      </div>
+      <div class="health">
+        <span id="connection" class="chip" data-tone="neutral"><i></i><span>กำลังเชื่อมต่อ</span></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <h1>แผงควบคุมภารกิจ</h1>
+      <button id="sound-toggle" class="button secondary" type="button" aria-pressed="true">เสียงแจ้งเตือน เปิด</button>
+    </div>
+
+    <ol class="steps" aria-label="ลำดับภารกิจ">
+      <li data-step="idle"><i></i><span>เตรียมระบบ</span></li>
+      <li data-step="mapping"><i></i><span>สร้างแผนที่</span></li>
+      <li data-step="review"><i></i><span>ยืนยันแผนที่</span></li>
+      <li data-step="monitoring"><i></i><span>เฝ้าระวัง</span></li>
+    </ol>
+
+    <div id="notice" class="notice" hidden role="alert"></div>
+
+    <div class="console">
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="map-title">แผนที่พื้นที่</h2>
+            <p id="map-id" class="mono secondary-text">ผังจำลอง</p>
+          </div>
+          <span id="map-badge" class="chip" data-tone="neutral"><i></i><span>รอเริ่ม</span></span>
+        </div>
+        <div class="map-frame">
+          <canvas id="map" width="1000" height="550" aria-label="แผนที่จำลองของพื้นที่และเส้นทางที่สำรวจ"></canvas>
+        </div>
+        <div class="map-footer">
+          <span><i class="legend route"></i>เส้นทางสำรวจ</span>
+          <span><i class="legend point"></i>ตำแหน่งจำลอง</span>
+          <span id="map-readout" class="mono">0%</span>
+        </div>
+      </section>
+
+      <section class="panel status-panel" aria-labelledby="status-title">
+        <div class="panel-head">
+          <h2 id="status-title">สถานะและการควบคุม</h2>
+          <span id="viewer-badge" class="view-label" hidden>ดูอย่างเดียว</span>
+        </div>
+        <div class="status-body">
+          <p id="stage-title" class="stage-title" aria-live="polite">พร้อมเริ่ม</p>
+          <p id="stage-help" class="secondary-text">เริ่มสำรวจพื้นที่จำลองเพื่อสร้างแผนที่</p>
+          <div class="progress-row">
+            <span>ความคืบหน้า</span>
+            <strong id="progress-value" class="mono">0%</strong>
+          </div>
+          <progress id="progress" value="0" max="100" aria-label="ความคืบหน้าการสร้างแผนที่"></progress>
+          <div class="controls">
+            <button id="primary-action" type="button" class="button primary" disabled>เริ่มสร้างแผนที่</button>
+            <button id="secondary-action" type="button" class="button secondary" hidden>สร้างแผนที่ใหม่</button>
+          </div>
+          <p id="read-only-note" class="secondary-text" hidden>สั่งงานและยืนยันแผนที่จากคอมที่เปิดโปรแกรม</p>
+          <p id="action-error" class="action-error" role="alert" hidden></p>
+        </div>
+        <dl class="status-footer">
+          <div><dt>YOLO11n v3‑7</dt><dd id="detector-state">รอแผนที่</dd></div>
+          <div><dt>Tracking จำลอง</dt><dd id="tracking-state">พัก</dd></div>
+          <div><dt>คลิปเหตุการณ์</dt><dd id="clip-state">พร้อม</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel camera-panel" aria-labelledby="camera-title">
+        <div class="panel-head">
+          <h2 id="camera-title">ภาพกล้องจำลอง</h2>
+          <span id="camera-badge" class="chip" data-tone="neutral"><i></i><span>พัก</span></span>
+        </div>
+        <div id="camera" class="camera-frame paused">
+          <img src="/camera.png" alt="ภาพห้องครัวจำลองสำหรับสาธิตระบบตรวจจับ" width="1672" height="941">
+          <span class="camera-label mono">B525 / SIM</span>
+          <div id="detection-box" class="detection" hidden><span id="detection-label">Knife</span></div>
+        </div>
+      </section>
+
+      <section class="panel events-panel" aria-labelledby="events-title">
+        <div class="panel-head">
+          <h2 id="events-title">เหตุการณ์และคลิป</h2>
+          <span id="event-count" class="mono secondary-text">0 เหตุการณ์</span>
+        </div>
+        <div id="event-empty" class="empty">
+          <span class="empty-mark" aria-hidden="true"></span>
+          <strong>ยังไม่มีเหตุการณ์</strong>
+          <p class="secondary-text">คลิปจะปรากฏที่นี่หลังระบบตรวจพบเหตุการณ์จำลอง</p>
+        </div>
+        <div id="events" class="events-list"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="clip-dialog" aria-labelledby="clip-title">
+    <div class="dialog-head">
+      <h2 id="clip-title">คลิปเหตุการณ์</h2>
+      <form method="dialog"><button type="submit" class="button secondary">ปิด</button></form>
+    </div>
+    <video id="clip-video" controls playsinline preload="metadata"></video>
+    <div class="dialog-footer"><a id="clip-download" class="button secondary" download>ดาวน์โหลดคลิป</a></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,46 @@
+2026-12-11 04:59:55,987 INFO log will be stored in <workstation>/hb_model_info.log
+2026-12-11 04:59:55,989 INFO Start hb_model_info....
+2026-12-11 04:59:55,990 INFO hb_model_info version 1.24.3
+2026-12-11 04:59:56,000 INFO
+2026-12-11 04:59:56,002 INFO guardianbot-yolo11n-2026-x5_bayese_640x640_nv12 *
+2026-12-11 04:59:56,004 INFO ############# model deps info #############
+2026-12-11 04:59:56,007 INFO hb_mapper version   : 1.24.3
+2026-12-11 04:59:56,009 INFO hbdk version        : 3.49.15
+2026-12-11 04:59:56,011 INFO hbdk runtime version: 3.15.55.0
+2026-12-11 04:59:56,013 INFO horizon_nn version  : 1.1.0
+2026-12-11 04:59:56,015 INFO ############# model_parameters info #############
+2026-12-11 04:59:56,017 INFO onnx_model          : /tmp/guardianbot-compile.PejocQ/guardianbot-yolo11n-2026-x5.onnx
+2026-12-11 04:59:56,019 INFO BPU march           : bayes-e
+2026-12-11 04:59:56,022 INFO layer_out_dump      : False
+2026-12-11 04:59:56,024 INFO log_level           : DEBUG
+2026-12-11 04:59:56,026 INFO working dir         : /tmp/guardianbot-compile.PejocQ/work-2026/bpu_model_output
+2026-12-11 04:59:56,028 INFO output_model_file_prefix: guardianbot-yolo11n-2026-x5_bayese_640x640_nv12
+2026-12-11 04:59:56,030 INFO ############# input_parameters info #############
+2026-12-11 04:59:56,034 INFO ------------------------------------------
+2026-12-11 04:59:56,036 INFO ---------input info : images ---------
+2026-12-11 04:59:56,039 INFO input_name          : images
+2026-12-11 04:59:56,041 INFO input_type_rt       : nv12
+2026-12-11 04:59:56,043 INFO input_space&range   : regular
+2026-12-11 04:59:56,045 INFO input_layout_rt     : None
+2026-12-11 04:59:56,047 INFO input_type_train    : rgb
+2026-12-11 04:59:56,048 INFO input_layout_train  : NCHW
+2026-12-11 04:59:56,050 INFO norm_type           : data_scale
+2026-12-11 04:59:56,052 INFO input_shape         : 1x3x640x640
+2026-12-11 04:59:56,054 INFO scale_value         : 0.003921568627451,
+2026-12-11 04:59:56,056 INFO cal_data_dir        : /tmp/guardianbot-compile.PejocQ/work-2026/.calibration_data_temporary_folder
+2026-12-11 04:59:56,058 INFO cal_data_type       : float32
+2026-12-11 04:59:56,060 INFO ---------input info : images end -------
+2026-12-11 04:59:56,062 INFO ------------------------------------------
+2026-12-11 04:59:56,064 INFO ############# calibration_parameters info #############
+2026-12-11 04:59:56,066 INFO preprocess_on       : False
+2026-12-11 04:59:56,068 INFO calibration_type    : default
+2026-12-11 04:59:56,070 INFO optimization      : set_Softmax_input_int8,set_Softmax_output_int8;
+2026-12-11 04:59:56,073 INFO per_channel         : False
+2026-12-11 04:59:56,075 INFO ############# compiler_parameters info #############
+2026-12-11 04:59:56,077 INFO debug               : True
+2026-12-11 04:59:56,079 INFO compile_mode        : latency
+2026-12-11 04:59:56,081 INFO hbdk_pass_through_params: --O2 --debug --core-num 1 --fast --jobs 4
+2026-12-11 04:59:56,083 INFO input-source        : {'images': 'pyramid', '_default_value': 'ddr'}
+2026-12-11 04:59:56,085 INFO --------- input/output types -------------------
+2026-12-11 04:59:56,087 INFO model input types   : [<InputDataType.NV12: 7>]
+2026-12-11 04:59:56,089 INFO model output types  : [<DataType.FLOAT: 1>, <DataType.FLOAT: 1>, <DataType.FLOAT: 1>, <DataType.FLOAT: 1>, <DataType.FLOAT: 1>, <DataType.FLOAT: 1>]

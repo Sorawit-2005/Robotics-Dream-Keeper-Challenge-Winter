@@ -1,0 +1,54 @@
+[BPU_PLAT]BPU Platform Version(1.3.6)!
+[HBRT] set log level as 0. version = 3.15.55.0
+[DNN] Runtime version = 1.24.5_(3.15.55 HBRT)
+[A][DNN][packed_model.cpp:247][Model](2026-12-12,18:52:00.659.409) [HorizonRT] The model builder version = 1.24.3
+Backend: BPU via pyeasy_dnn, model: guardianbot-yolo11n-2026-x5_bayese_640x640_nv12.bin
+ROS 2 track topic: /guardianbot/bench/tracks (std_msgs/String)
+Camera: /dev/v4l/by-id/usb-046d_B525_HD_Webcam_[usb-serial]-video-index0, negotiated 640x480 'MJPG' at 15 FPS
+RUN START: BPU YOLO11n 2026 + CPU tracking
+Saved confirmed event: <rdk-home>/guardianbot-yolo11n-2026.kJZWwl/detection-event.jpg
+Processed: 462 frames in 65.06 s (7.10 FPS)
+BPU forward: p50 8.5 ms, p95 10.7 ms
+CPU tracking: p50 0.1 ms, p95 0.9 ms
+Frames with confirmed tracks: 125; peak visible tracks: 1
+Event snapshot: <rdk-home>/guardianbot-yolo11n-2026.kJZWwl/detection-event.jpg
+ROS messages: 462
+
+--- Clip metadata ---
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "width": 640,
+            "height": 480,
+            "duration": "65.100000",
+            "nb_frames": "651"
+        }
+    ]
+}
+
+--- Confirmed event metadata ---
+{
+  "frame": 89,
+  "capture_unix_ns": 1797072735303189591,
+  "tracks": [
+    {
+      "id": 2,
+      "xyxy_px": [
+        80,
+        4,
+        639,
+        403
+      ],
+      "class_id": 4,
+      "label": "4_capucha"
+    }
+  ],
+  "model": "BPU YOLO11n 2026",
+  "variant": "2026"
+}
+
+--- ROS 2 listener ---
+WARNING: topic [/guardianbot/bench/tracks] does not appear to be published yet
