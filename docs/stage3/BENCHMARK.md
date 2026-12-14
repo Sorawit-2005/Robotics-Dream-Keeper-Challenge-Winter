@@ -1,6 +1,10 @@
 # GuardianBot Stage 3 benchmark evidence
 
-Stationary RDK X5 tests on December 11–12, 2026. The B525 captured 640 × 480 MJPEG. YOLO used 640 × 640 Bayes-e NV12 models, RDK system Python, BPU `hobot_dnn.pyeasy_dnn` 1.24.5 / HBRT 3.15.55 and CPU tracking. Processing FPS includes the end-to-end loop with preview and recording. Forward latency covers BPU inference only.
+Stage 3 benchmark results for the stationary RDK X5. YOLO and ORB-SLAM3 were tested in separate runs with the drive disabled.
+
+## YOLO inference and CPU tracking
+
+In the December 11–12, 2026 runs, the B525 captured 640 × 480 MJPEG. YOLO used 640 × 640 Bayes-e NV12 models, RDK system Python, BPU `hobot_dnn.pyeasy_dnn` 1.24.5 / HBRT 3.15.55 and CPU tracking. Processing FPS includes the end-to-end loop with preview and recording. Forward latency covers BPU inference only.
 
 | Live test | Frames / time | Pipeline FPS | BPU forward p50 / p95 | CPU tracking p50 / p95 | Frames with confirmed tracks | ROS 2 messages |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -14,6 +18,21 @@ The benchmark log and archived ROS 2 sample support the YOLOv8n baseline. The tw
 - YOLO11n 2026 [run log](evidence/yolo11n-2026.log) and [compiler metadata](evidence/yolo11n-2026-model-info.txt)
 - YOLO11n v3-7 [run log and ROS 2 sample](evidence/yolo11n-v3-7.log) and [compiler metadata](evidence/yolo11n-v3-7-model-info.txt)
 
-ORB-SLAM3 ran separately on the CPU. The December 12 live run processed 644 frames in 94.19 seconds at 6.84 FPS, produced 328 valid poses (50.93%), exported frame and keyframe trajectories and exited 0 after SIGINT. The B525 used provisional intrinsics and tracking reset during the run. [ORB-SLAM3 log](evidence/orb-slam3-live.log)
+## ORB-SLAM3 on the CPU
+
+ORB-SLAM3 ran on the RDK X5 CPU in separate monocular tests with the drive disabled. The TUM clip was the playback check. The live tests used the B525 at 640 × 480 with provisional TUM3 camera parameters.
+
+| Input and mode | Frames with valid pose / processed | Processing FPS | Outcome |
+| --- | ---: | ---: | --- |
+| TUM sample clip, Viewer | 1,210 / 1,261 (96.0%) | 8.20 | Completed playback, exported both trajectories and exited 0 |
+| Live B525, Viewer, 30-second run | 0 / 225 (0.0%) | 7.49 | Tracking did not initialize. Viewer shut down and the runner returned 3 |
+| Live B525, Viewer, continuous run | 0 / 755 (0.0%) | 7.47 | Stopped by request after 101.07 s and exited 0 |
+| Live B525, Viewer, December 12 | 328 / 644 (50.93%) | 6.84 | Processed for 94.19 s. Tracking was lost and recovered, and the map reset during the run. Exported both trajectories and exited 0 after SIGINT |
+
+In the December 12 run, TrackMonocular latency was 93.33 ms at p50 and 209.54 ms at p95. SLAM startup took 35.55 s, measured separately from throughput. The runner saved a per-frame status CSV, a valid-frame trajectory and a keyframe trajectory. A valid pose means the tracker was in its OK state and returned a finite camera pose. Pose fraction measures tracking availability. Accuracy against measured distances, map reuse and navigation were outside these tests.
+
+[December 12 live log](evidence/orb-slam3-live.log) · [Test history and B525 calibration guide](ORB_SLAM3_B525.md)
+
+## Demo recording
 
 The 3:20 fallback video contains 65.20 seconds of recorded YOLOv8n inference and later benchmark summaries. The original YOLO11n clips were retained on the RDK X5.

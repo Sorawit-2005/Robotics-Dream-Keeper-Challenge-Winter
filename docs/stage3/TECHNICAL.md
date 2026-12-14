@@ -13,6 +13,19 @@ Logitech B525 USB -> V4L2 capture -> latest frame on RDK X5
 
 The BPU and CPU tracking run on the same RDK X5. The two trained YOLO11n modes used separate runs and separate model manifests. The recorded fallback video shows the earlier YOLOv8n hardware run and summarizes the newer results. A confirmed detection is an observation for operator review.
 
+## ORB-SLAM3 mapping and localization
+
+```text
+B525 live frames or TUM video -> monocular runner -> ORB-SLAM3 on the CPU
+                                                       |-> Frame and Map Viewer
+                                                       |-> FrameStatus.csv
+                                                       |-> TrackedFrames.txt and KeyFrameTrajectory.txt
+```
+
+The runner reads frames and timestamps, calls ORB-SLAM3, and logs tracking state and latency for every processed frame. When tracking reports OK and the pose is finite, the runner writes the camera pose in map coordinates. ORB-SLAM3 uses visual feature correspondences across frames and selected keyframes to estimate camera motion and build a sparse 3D map. On a graceful stop it shuts down SLAM and exports the keyframe trajectory when more than one valid frame pose was recorded.
+
+The live test used one B525 camera without IMU or encoder measurements. Its monocular map has an arbitrary scale, so the test did not establish room dimensions in metres. The runner writes local files and has no ROS 2 pose publisher. Map review and approval followed by detection and event recording are implemented in the simulation. The mapping-to-detection handoff using real hardware data is pending. [Runner](../../stages/stage3/orb-slam3/guardianbot_mono_video.cc) · [Measured SLAM results](BENCHMARK.md#orb-slam3-on-the-cpu)
+
 ## Interfaces, timing and calibration
 
 | Interface | Verified behavior and limit |
