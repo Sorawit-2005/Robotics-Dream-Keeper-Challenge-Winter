@@ -1,19 +1,19 @@
 # GuardianBot Stage 3 Quick Start
 
-The stationary perception bench runs on an RDK X5 with a Logitech B525. The drive circuit stays disconnected during this demo. The current release includes a recorded YOLOv8n baseline, results for two separately trained YOLO11n modes, and a separate live ORB-SLAM3 experiment.
+The stationary perception bench runs on an RDK X5 with a Logitech B525. The drive circuit stays disconnected during this demo. The current release includes a recorded YOLOv8n baseline, results for YOLO11n Face Covering Detection and YOLO11n Weapon Detection from separate runs, and a separate live ORB-SLAM3 experiment.
 
 ## Setup on the RDK X5
 
 The measured platform was RDK OS 3.2.3 with system Python, ROS 2 Humble, OpenCV 4.11.0, NumPy 1.26.4 and the RDK-native `pyeasy_dnn` runtime 1.24.5 / HBRT 3.15.55. Use the RDK image's accelerator packages. Connect a USB B525 and open the HDMI desktop for the live preview. Free the camera before changing modes. In this bench configuration the RDK uses its own USB-C supply and the Yahboom motor outputs are disconnected.
 
-Clone the project after the Stage 3 source is published, or use the supplied source snapshot.
+Clone the current Stage 3 source to use the launcher with both display names.
 
 ```bash
 git clone https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter.git
 cd Robotics-Dream-Keeper-Challenge-Winter
 ```
 
-The Python bench needs no compile step on the tested image. The supplied YOLO11n runtime ZIP contains compiled Bayes-e models with checksums, label manifests and the matching launcher. To use that bundle, copy `GuardianBot-YOLO11n-RDK.zip` to the home directory on the RDK first, then extract it into a fresh directory.
+The Python bench needs no compile step on the tested image. If you have the local `GuardianBot-YOLO11n-RDK.zip` bundle, copy it to the RDK home directory and extract it into a fresh directory. The bundle supplies the compiled models and manifests for the launcher in the repository.
 
 ```bash
 export GUARDIANBOT_BUNDLE=$(mktemp -d "$HOME/guardianbot-yolo11n-release.XXXXXX")
@@ -26,9 +26,11 @@ The preflight checks the BPU model hashes, runtime imports, camera, ROS 2 instal
 ## Run, observe and stop
 
 ```bash
-bash "$GUARDIANBOT_BUNDLE/run-yolo11n.sh" 2026
-# After that run exits, start the other mode separately.
-bash "$GUARDIANBOT_BUNDLE/run-yolo11n.sh" v3-7
+export GUARDIANBOT_MODELS="$GUARDIANBOT_BUNDLE/models"
+# YOLO11n Face Covering Detection
+bash stages/stage3/perception/run-yolo11n.sh 2026
+# After that run exits, start YOLO11n Weapon Detection.
+bash stages/stage3/perception/run-yolo11n.sh v3-7
 ```
 
 The launcher prints a fresh results directory and runs for 65 seconds by default. It writes `benchmark.log` and an annotated `perception-bench.avi`. The first confirmed detection can produce a JPEG and JSON record. For a ROS 2 sample, use a second terminal while the run is active.

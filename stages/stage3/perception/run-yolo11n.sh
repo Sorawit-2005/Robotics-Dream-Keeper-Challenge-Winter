@@ -3,7 +3,11 @@ set -e -o pipefail
 
 case "${1:-}" in
     2026|v3-7) variant=$1 ;;
-    *) printf 'Usage: bash %s {2026|v3-7} [bpu|cpu]\n' "$0" >&2; exit 2 ;;
+    *)
+        printf 'Usage: bash %s {2026|v3-7} [bpu|cpu]\n' "$0" >&2
+        printf '  2026  YOLO11n Face Covering Detection\n  v3-7  YOLO11n Weapon Detection\n' >&2
+        exit 2
+        ;;
 esac
 backend=${2:-bpu}
 case "$backend" in
@@ -34,7 +38,7 @@ if [[ -r "$HOME/.Xauthority" ]]; then
 fi
 seconds=${GUARDIANBOT_SECONDS:-65}
 out=$(mktemp -d "$HOME/guardianbot-yolo11n-$variant.XXXXXX")
-printf 'Mode: %s (%s)\nCamera: %s\nResults: %s\n' "$variant" "$backend" "$camera" "$out"
+printf 'Variant ID: %s (%s)\nCamera: %s\nResults: %s\n' "$variant" "$backend" "$camera" "$out"
 /usr/bin/python3 "$root/guardianbot_perception.py" \
     --bpu-dir "$root/bpu" --model-dir "$models" --variant "$variant" --backend "$backend" \
     --device "$camera" --output "$out" --seconds "$seconds" --preview --record --ros \

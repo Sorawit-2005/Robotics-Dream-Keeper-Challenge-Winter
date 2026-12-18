@@ -12,6 +12,11 @@ from time import perf_counter, time_ns
 import cv2
 import numpy as np
 
+CUSTOM_MODEL_NAMES = {
+    "2026": "YOLO11n Face Covering Detection",
+    "v3-7": "YOLO11n Weapon Detection",
+}
+
 
 @dataclass
 class Track:
@@ -96,7 +101,7 @@ def detector_for(args):
         detect = OnnxDetector(model_path, len(names)).infer
     else:
         detect = partial(infer, load_model(model_path, len(names)), class_filter=None)
-    return detect, names, f"{args.backend.upper()} YOLO11n {args.variant}"
+    return detect, names, f"{args.backend.upper()} {CUSTOM_MODEL_NAMES[args.variant]}"
 
 
 def run(args):
@@ -231,7 +236,10 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bpu-dir", type=Path, required=True)
-    parser.add_argument("--variant", choices=("baseline", "2026", "v3-7"), default="baseline")
+    parser.add_argument(
+        "--variant", choices=("baseline", *CUSTOM_MODEL_NAMES), default="baseline",
+        help="baseline: YOLOv8n. " + ". ".join(f"{key}: {name}" for key, name in CUSTOM_MODEL_NAMES.items()),
+    )
     parser.add_argument("--backend", choices=("bpu", "cpu"), default="bpu")
     parser.add_argument("--model-dir", type=Path, help="Directory with custom YOLO11n manifests and models")
     parser.add_argument("--device", required=True)

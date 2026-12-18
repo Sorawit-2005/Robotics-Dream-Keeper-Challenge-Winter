@@ -15,7 +15,7 @@ const stages = {
     badge: "รอยืนยัน", tone: "warn", action: "ยืนยันแผนที่และเปิด YOLO", endpoint: "/api/map/approve",
   },
   monitoring: {
-    title: "กำลังเฝ้าระวัง", help: "YOLO11n v3-7 และ Tracking จำลองกำลังทำงาน",
+    title: "กำลังเฝ้าระวัง", help: "ระบบจำลองการตรวจจับอาวุธและติดตามวัตถุกำลังทำงาน",
     badge: "ยืนยันแล้ว", tone: "good", action: "จำลองเหตุอีกครั้ง", endpoint: "/api/event",
   },
 };

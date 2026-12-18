@@ -4,7 +4,7 @@
 
 ## ลำดับทดสอบ
 
-1. เปิด YOLO11n ชุด 2026 และ v3-7 ทีละโหมดผ่านกล้อง B525 บันทึก FPS ชื่อคลาส วิดีโอ และข้อความ ROS 2 สำหรับแต่ละรอบ
+1. เปิด YOLO11n Face Covering Detection และ YOLO11n Weapon Detection ทีละโหมดผ่านกล้อง B525 บันทึก FPS ชื่อคลาส วิดีโอ และข้อความ ROS 2 สำหรับแต่ละรอบ
 2. ทดสอบ ORB-SLAM3 แยกด้วยคลิปและกล้อง B525 วัดสัดส่วนเฟรมที่ได้ pose และตรวจการปิด Viewer หากจะทดสอบพร้อม YOLO11n ให้ใช้ตัวรับภาพเดียว แล้วแยกเฟรมพร้อม timestamp ไปแต่ละงาน
 
 ## ORB-SLAM3
@@ -30,18 +30,18 @@ DISPLAY=:0 bash "$runner" --viewer "$clip" "$calibration"
 
 ## YOLO11n ที่เทรนสำหรับ GuardianBot
 
-| โหมด | น้ำหนัก | คลาส |
+| ชื่อโมเดล | รหัสโหมดและไฟล์น้ำหนัก | คลาส |
 | --- | --- | --- |
-| `2026` | `runs/yolo11n-2026/weights/best.pt` | ศีรษะและใบหน้า 10 คลาส เช่น หน้ากาก แว่น หมวก และการก้มหน้า |
-| `v3-7` | `runs/yolo11n-v3-7/weights/best.pt` | `Handgun`, `Knife`, `Rifle` |
+| YOLO11n Face Covering Detection | `2026` · `runs/yolo11n-2026/weights/best.pt` | ศีรษะและใบหน้า 10 คลาส เช่น หน้ากาก แว่น หมวก และการก้มหน้า |
+| YOLO11n Weapon Detection | `v3-7` · `runs/yolo11n-v3-7/weights/best.pt` | `Handgun`, `Knife`, `Rifle` |
 
-ทั้งสองชุดเทรน 50 epoch ที่อินพุต 640×640 และตรวจการเรียกใช้บนภาพตัวอย่างจากชุด test แล้ว การรันแต่ละโหมดใช้ไฟล์และรายการคลาสของชุดนั้น ชุด 2026 แสดงป้ายกำกับจากชุดเทรน ส่วนผล v3-7 แสดงการจำแนกวัตถุในภาพให้ผู้ควบคุมตรวจสอบ
+ทั้งสองชุดเทรน 50 epoch ที่อินพุต 640×640 และตรวจการเรียกใช้บนภาพตัวอย่างจากชุด test แล้ว การรันแต่ละโหมดใช้ไฟล์และรายการคลาสของชุดนั้น Face Covering Detection ใช้ป้ายกำกับจากชุดเทรน ส่วน Weapon Detection แสดงการจำแนกวัตถุในภาพให้ผู้ควบคุมตรวจสอบ
 
-วัดจากไฟล์ `best.pt` บนชุด test ของแต่ละโมเดลก่อนแปลง BPU โหมด 2026 ได้ mAP50 92.2% จาก 325 ภาพ และโหมด v3-7 ได้ mAP50 73.3% จาก 865 ภาพ
+วัดจากไฟล์ `best.pt` บนชุด test ของแต่ละโมเดลก่อนแปลง BPU YOLO11n Face Covering Detection ได้ mAP50 92.2% จาก 325 ภาพ และYOLO11n Weapon Detection ได้ mAP50 73.3% จาก 865 ภาพ
 
 ไฟล์ BPU ทั้งสองชุดแปลงด้วย `hb_mapper` 1.24.3 บน Ubuntu x86-64 จาก ONNX แบบหกเอาต์พุต ใช้ภาพจากชุด train ของแต่ละโมเดล 40 ภาพสำหรับ quantization และตรวจ metadata ของไฟล์ `.bin` แล้วว่ารับ NV12 ที่ 640×640 สำหรับ Bayes-e ผล FPS และการโหลดบน RDK X5 ต้องตรวจจาก B525 หลังติดตั้ง [คู่มือโหมดทดสอบ](../../stages/stage3/perception/README.md) · [คู่มือแปลงโมเดล D-Robotics](https://github.com/D-Robotics/rdk_model_zoo/blob/rdk_x5/samples/vision/ultralytics_yolo/conversion/README.md)
 
-## บันทึกการเตรียมชุดข้อมูล v3-7
+## บันทึกการเตรียมชุดข้อมูล YOLO11n Weapon Detection
 
 ทดลองบนโน้ตบุ๊กจากข้อมูลที่ตรวจสิทธิ์แล้วและให้คนตรวจภาพแจ้งเตือน ใช้ป้ายชื่อวัตถุในภาพ เช่น `handgun`, `knife` และ `rifle` ตามขอบเขตข้อมูล แยกคำว่า “ภัยคุกคาม” เป็นการประเมินบริบทโดยคน เช่น มีดในครัวเป็นวัตถุที่ระบบเห็นได้ แต่การตัดสินสถานการณ์ต้องอาศัยบริบท การทดลองนี้ส่งผลเป็นกรอบภาพและแจ้งเตือนให้คนตรวจ โดยวงจรขับและการหยุดใช้ระบบควบคุมแยกตามแผนความปลอดภัย
 
@@ -59,6 +59,6 @@ yolo detect val model=runs/alerts/pilot/weights/best.pt data=data.yaml split=tes
 
 ## Dataset attribution and model distribution
 
-- Mode 2026 uses SISTEMA's [2026 Object Detection Dataset](https://universe.roboflow.com/sistema-p1bnl/2026-e8z7a), version 1, marked [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by the dataset publisher. GuardianBot trained a detector and exported it for RDK inference. The dataset images are outside this release.
-- The v3-7 training record references a merged dataset. Its exact source versions and inherited attribution are still under review.
+- YOLO11n Face Covering Detection uses SISTEMA's [2026 Object Detection Dataset](https://universe.roboflow.com/sistema-p1bnl/2026-e8z7a), version 1, marked [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by the dataset publisher. GuardianBot trained a detector and exported it for RDK inference. The dataset images are outside this release.
+- The YOLO11n Weapon Detection training record references a merged dataset. Its exact source versions and inherited attribution are still under review.
 - Trained weights, converted model binaries and datasets are outside the public stationary source release. Follow the [recorded baseline Quick Start](QUICK_START.md#setup-on-the-rdk-x5) for the external YOLOv8n Model Zoo download.

@@ -7,7 +7,7 @@ The project is being developed for the **RDK Winter Challenge**, using the D-Rob
 
 > **Project Status:** Stage 3 integration
 >
-> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. The two trained YOLO11n modes achieved 7.10 and 7.41 FPS in separate live runs. The fallback video shows the December 11 YOLOv8n recording. The drivetrain is assembled and its Yahboom power alarm is under diagnosis. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
+> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. YOLO11n Face Covering Detection achieved 7.10 FPS and YOLO11n Weapon Detection achieved 7.41 FPS in separate live runs. The fallback video shows the December 11 YOLOv8n recording. The drivetrain is assembled and its Yahboom power alarm is under diagnosis. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
 
 ---
 
@@ -148,7 +148,7 @@ Additional project documentation will be maintained in the repository:
 
 ## Project Status
 
-**Current stage — Stage 3 Launch.** On December 12, the two trained YOLO11n modes ran live on the stationary RDK X5 bench with BPU inference, CPU tracking and ROS 2. The complete pipelines processed 7.10 FPS in 2026 mode and 7.41 FPS in v3-7 mode. The Yahboom link, motor compatibility and integrated motion are pending. [December 12 benchmark](docs/stage3/INTEGRATION_PLAN.md#december-12-live-yolo11n)
+**Current stage — Stage 3 Launch.** On December 12, the two trained YOLO11n modes ran live on the stationary RDK X5 bench with BPU inference, CPU tracking and ROS 2. The complete pipelines processed 7.10 FPS with YOLO11n Face Covering Detection and 7.41 FPS with YOLO11n Weapon Detection. The Yahboom link, motor compatibility and integrated motion are pending. [December 12 benchmark](docs/stage3/INTEGRATION_PLAN.md#december-12-live-yolo11n)
 
 ## License
 

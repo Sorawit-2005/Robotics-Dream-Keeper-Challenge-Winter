@@ -2,20 +2,23 @@
 
 ## Trained YOLO11n modes
 
-The 2026 model has ten head and face classes. The v3-7 model has three object classes, Handgun, Knife and Rifle. Run one at a time with the B525 and HDMI desktop active. The launcher adds the mode and measured FPS to the preview. It saves an annotated recording, a benchmark log and the first confirmed detection event in a separate output directory per run.
+YOLO11n Face Covering Detection has ten head and face classes. YOLO11n Weapon Detection has three object classes, Handgun, Knife and Rifle. Run one at a time with the B525 and HDMI desktop active. The launcher adds the model name and measured FPS to the preview. It saves an annotated recording, a benchmark log and the first confirmed detection event in a separate output directory per run.
 
 For the deployed bundle at `~/guardianbot-yolo11n-20261211`, paste [preflight-yolo11n.sh](preflight-yolo11n.sh) into Bitvise to check both artifacts, the camera device, the display socket and the ROS setup. The preflight only reads files and device metadata. It does not load a BPU model or open the camera. Set `GUARDIANBOT_BUNDLE` if the bundle is in another directory.
 
 ```bash
-bash "$HOME/guardianbot-yolo11n-20261211/run-yolo11n.sh" 2026
-bash "$HOME/guardianbot-yolo11n-20261211/run-yolo11n.sh" v3-7
+export GUARDIANBOT_MODELS="$HOME/guardianbot-yolo11n-20261211/models"
+# YOLO11n Face Covering Detection (variant ID 2026)
+bash stages/stage3/perception/run-yolo11n.sh 2026
+# YOLO11n Weapon Detection (variant ID v3-7)
+bash stages/stage3/perception/run-yolo11n.sh v3-7
 ```
 
 Put each mode's JSON manifest and its compiled Bayes-e NV12 model in `models/` or point `GUARDIANBOT_MODELS` at their directory. The launcher checks the artifact against the manifest and uses the RDK system Python and ROS 2 Humble. Append `cpu` to explicitly run the standard ONNX export on the CPU with ONNX Runtime installed for the system Python. Each command runs for 65 seconds by default. On the HDMI preview, Q stops the run and saves the results.
 
 During a run, the preview shows the processing FPS. The log reports processed frames, BPU or CPU forward latency, frames with confirmed tracks and ROS 2 message count. Custom-mode messages on `/guardianbot/bench/tracks` include the variant and each track's class ID and label.
 
-Start a separate run for each variant after operator approval. Keep drive power disabled and leave the B525 to one process at a time. For each run, collect the log, video, first confirmed event if present, and one ROS 2 track message received by an independent subscriber. Record model ID, 640×640 model input, BPU runtime, FPS, latency and test scene. Use a consenting adult wearing a mask or glasses for the 2026 scene and a benign test image displayed on a screen for v3-7. Aim for at least 30 seconds of continuous inference per recorded demo segment.
+Start a separate run for each variant after operator approval. Keep drive power disabled and leave the B525 to one process at a time. For each run, collect the log, video, first confirmed event if present, and one ROS 2 track message received by an independent subscriber. Record model ID, 640×640 model input, BPU runtime, FPS, latency and test scene. Use a consenting adult wearing a mask or glasses for the Face Covering Detection scene and a benign test image displayed on a screen for Weapon Detection. Aim for at least 30 seconds of continuous inference per recorded demo segment.
 
 From a second Bitvise terminal during each run, collect the ROS 2 message from the same board.
 

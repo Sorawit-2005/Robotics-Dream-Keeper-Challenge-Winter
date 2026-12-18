@@ -145,7 +145,7 @@ class Simulation:
                 "map_progress": self.map_progress(now),
                 "map": self.map,
                 "floor_plan": FLOOR_PLAN,
-                "model": "YOLO11n v3-7",
+                "model": "YOLO11n Weapon Detection",
                 "tracking": self.stage == "monitoring",
                 "simulation": True,
                 "can_control": can_control,

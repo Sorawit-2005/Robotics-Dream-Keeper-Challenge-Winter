@@ -32,7 +32,10 @@ import sys
 
 root = Path(sys.argv[1])
 ok = True
-for variant, class_count in (("2026", 10), ("v3-7", 3)):
+for variant, model_name, class_count in (
+    ("2026", "YOLO11n Face Covering Detection", 10),
+    ("v3-7", "YOLO11n Weapon Detection", 3),
+):
     prefix = f"guardianbot-yolo11n-{variant}"
     try:
         manifest = json.loads((root / f"{prefix}.json").read_text(encoding="utf-8"))
@@ -45,9 +48,9 @@ for variant, class_count in (("2026", 10), ("v3-7", 3)):
         sha256 = hashlib.sha256((root / expected_name).read_bytes()).hexdigest()
         if sha256.lower() != artifact["sha256"].lower():
             raise ValueError("BPU SHA-256 mismatch")
-        print(f"OK: {variant}, {class_count} classes, BPU SHA-256 {sha256}")
+        print(f"OK: {model_name} ({variant}), {class_count} classes, BPU SHA-256 {sha256}")
     except (OSError, KeyError, TypeError, ValueError) as error:
-        print(f"CHECK: {variant}: {error}")
+        print(f"CHECK: {model_name} ({variant}): {error}")
         ok = False
 
 if sys.argv[2] == "0":

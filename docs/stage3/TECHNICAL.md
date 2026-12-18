@@ -11,7 +11,7 @@ Logitech B525 USB -> V4L2 capture -> latest frame on RDK X5
                                            |-> ROS 2 /guardianbot/bench/tracks
 ```
 
-The BPU and CPU tracking run on the same RDK X5. The two trained YOLO11n modes used separate runs and separate model manifests. The recorded fallback video shows the earlier YOLOv8n hardware run and summarizes the newer results. A confirmed detection is an observation for operator review.
+The BPU and CPU tracking run on the same RDK X5. YOLO11n Face Covering Detection and YOLO11n Weapon Detection used separate runs and separate model manifests. The recorded fallback video shows the earlier YOLOv8n hardware run and summarizes the newer results. A confirmed detection is an observation for operator review.
 
 ## ORB-SLAM3 mapping and localization
 
@@ -32,7 +32,7 @@ The live test used one B525 camera without IMU or encoder measurements. Its mono
 | --- | --- |
 | B525 to RDK | USB capture at 640 × 480 MJPEG. Camera receipt is timestamped on the RDK with a monotonic clock translated to Unix time. The timestamp represents host receipt. |
 | BPU input | 640 × 640 NV12 for Bayes-e. The launcher verifies the compiled artifact against its manifest. |
-| ROS 2 | `std_msgs/msg/String` on `/guardianbot/bench/tracks` with frame index, timestamp and tracks. A separate subscriber recorded v3-7 evidence. The bench topic has no actuator subscriber. |
+| ROS 2 | `std_msgs/msg/String` on `/guardianbot/bench/tracks` with frame index, timestamp and tracks. A separate subscriber recorded Weapon Detection evidence. The bench topic has no actuator subscriber. |
 | Sensor timing | The camera is the only physical sensor in the demonstrated perception loop. The microphone, encoders and IMU are outside this benchmark. No camera/IMU/encoder synchronization or sensor fusion is claimed. |
 | Calibration | The B525 live ORB-SLAM3 experiment used provisional TUM3 intrinsics. See the [actual B525 calibration procedure](ORB_SLAM3_B525.md) for 640 × 480. Metric room dimensions, calibrated map accuracy and Atlas reload are pending. |
 

@@ -4,7 +4,7 @@
 
 ## Concept and demo scope
 
-GuardianBot is a supervised indoor inspection robot. The proposed drive uses two 20GP encoder motors for low-speed differential steering. The Cytron Robo Base Mini is the primary chassis, pending a fit check. The PrinceBot Kit7 is the backup. Both are on hand. The proposed cold-start demo builds and reviews a visual map before starting monitoring with YOLO11n v3-7 and CPU tracking. YOLO11n 2026 is a separate detection mode. Each mode uses its own checkpoint and labels. The design includes a front range stop, local event clips and browser monitoring on a phone and computer. Waypoint patrol remains an extension.
+GuardianBot is a supervised indoor inspection robot. The proposed drive uses two 20GP encoder motors for low-speed differential steering. The Cytron Robo Base Mini is the primary chassis, pending a fit check. The PrinceBot Kit7 is the backup. Both are on hand. The proposed cold-start demo builds and reviews a visual map before starting monitoring with YOLO11n Weapon Detection and CPU tracking. YOLO11n Face Covering Detection is a separate detection mode. Each mode uses its own checkpoint and labels. The design includes a front range stop, local event clips and browser monitoring on a phone and computer. Waypoint patrol remains an extension.
 
 The [merged Stage 2 Showcase](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18) records the original hardware design. The [proposal](../stage2/PROJECT_PROPOSAL.md#9-measurable-success-targets-kpis) defines performance targets and the [Engineering Plan](../stage2/ENGINEERING_PLAN.md#bom) has the current hardware inventory.
 
@@ -42,7 +42,7 @@ The [local simulation](../../stages/stage3/simulation/README.md) demonstrates th
 | Start and check | Start with drive disabled. Check camera availability, the controller connection, stop status and storage. Start a new mapping session for the demo while retaining earlier accepted maps. A failed drive check keeps traction disabled. |
 | Map | Run ORB-SLAM3 with the B525. Move under slow manual control only after the physical stop and command-loss checks pass. A handheld B525 run with drive power off can establish visual tracking separately. |
 | Review map | Stop motion. Check sustained valid poses, the trajectory through known checkpoints and return to a known view. Save the Atlas, calibration used and review result. Verify that the saved Atlas can be reopened and relocalized against, then require operator approval to enable monitoring with that map. An empty trajectory or a failed review returns to mapping. |
-| Monitor | Hand over the B525 to YOLO11n v3-7, run BPU detection and CPU tracking concurrently, and publish track and health data through ROS 2. Continue monitoring while there are no events. Record a separate run for YOLO11n 2026. A future run that requires live SLAM and detection together needs one camera owner feeding timestamped frames to both workloads. |
+| Monitor | Hand over the B525 to YOLO11n Weapon Detection, run BPU detection and CPU tracking concurrently, and publish track and health data through ROS 2. Continue monitoring while there are no events. Record a separate run for YOLO11n Face Covering Detection. A future run that requires live SLAM and detection together needs one camera owner feeding timestamped frames to both workloads. |
 | Event active | Confirm a candidate across multiple frames. Show the class, confidence and time for operator review, trigger a local warning, and record one clip for the event. Use a bounded frame buffer for configurable pre-roll and post-roll. Keep detection and tracking running while writing the clip. Group repeated detections of the same event and store its metadata with the clip. |
 | Safe stop | The motion supervisor blocks drive when an emergency stop, stale command, invalid front range or controller fault requires it. Stop and watchdog behavior apply in every state. A perception event only feeds warnings and recording. Drive resume after a latched fault requires operator re-enable. |
 
@@ -59,7 +59,7 @@ The [official Stage 3 rules](https://github.com/D-Robotics/Robotics-Dream-Keeper
 | Demo video | Final video and a public link. Show hardware, visible output and at least 30 continuous seconds of AI. Total length 3–7 minutes. | The prepared 3:20 stationary fallback shows the earlier continuous YOLOv8n run and summarizes the later YOLO11n and live SLAM benchmarks. The original two YOLO11n clips remain on the RDK X5. The public video URL is pending. |
 | Public source repo | `README.md`, project `LICENSE`, source, dependencies and a Quick Start for clone, build, launch, stop and recovery. Include model files or reproducible acquisition and conversion instructions with checksums. | The stationary bench has a [Quick Start](QUICK_START.md). Original GuardianBot software is licensed under [AGPL-3.0-only](../../LICENSE). Publication of the local Stage 3 source remains pending. Full mobile-system launch is still planned. |
 | Technical docs | Architecture, interfaces, wiring and power, calibration, known issues, documented sensor timing or fusion, motion limits and stop/recovery procedures. | [Technical notes](TECHNICAL.md) cover the demonstrated interfaces and remaining tests. Drive, emergency stop and calibrated SLAM remain unverified. |
-| Benchmark evidence | A table with the model and runtime, input size, FPS or latency, BPU runtime proof and CPU/BPU notes. Keep per-mode logs and a ROS 2 topic sample. | Both YOLO11n modes have live BPU and CPU tracking logs. An independent ROS 2 subscriber captured a v3-7 message with a confirmed track. |
+| Benchmark evidence | A table with the model and runtime, input size, FPS or latency, BPU runtime proof and CPU/BPU notes. Keep per-mode logs and a ROS 2 topic sample. | Both YOLO11n modes have live BPU and CPU tracking logs. An independent ROS 2 subscriber captured a Weapon Detection message with a confirmed track. |
 | Community post | Final public post with stable links to the video, code and evidence. | Final Stage 3 post is pending. |
 | Showcase PR | Update `projects/Sorawit-Project-GuardianBot.md` in the organizer repository with all deliverable links. | The local Stage 3 draft and [previous Stage 2 PR](https://github.com/D-Robotics/Robotics-Dream-Keeper-Challenge-Winter/pull/18/files) exist. The final Showcase PR is pending. |
 
@@ -90,10 +90,10 @@ Both runs used the B525 at 640×480 MJPEG, a 640×640 Bayes-e NV12 model, `pyeas
 
 | Mode | Processing | Pipeline FPS | BPU p50 / p95 | Frames with confirmed tracks | ROS 2 messages published |
 | --- | --- | ---: | ---: | ---: | ---: |
-| YOLO11n 2026 | 462 frames in 65.06 s | 7.10 | 8.5 / 10.7 ms | 125 | 462 |
-| YOLO11n v3-7 | 482 frames in 65.05 s | 7.41 | 8.4 / 8.7 ms | 4 | 482 |
+| YOLO11n Face Covering Detection | 462 frames in 65.06 s | 7.10 | 8.5 / 10.7 ms | 125 | 462 |
+| YOLO11n Weapon Detection | 482 frames in 65.05 s | 7.41 | 8.4 / 8.7 ms | 4 | 482 |
 
-Both launchers exited 0 and saved a 65.10-second AVI and a first-event JPEG/JSON pair. The first saved labels were `4_capucha` and `Knife`, respectively. An independent v3-7 ROS 2 subscriber also captured a track labeled `Rifle`. The 2026 ROS 2 count comes from the publisher log. The track counts describe these test scenes. See the [perception Quick Start](../../stages/stage3/perception/README.md) for reproducing the runs.
+Both launchers exited 0 and saved a 65.10-second AVI and a first-event JPEG/JSON pair. The first saved labels were `4_capucha` and `Knife`, respectively. An independent ROS 2 subscriber for Weapon Detection also captured a track labeled `Rifle`. The Face Covering Detection ROS 2 count comes from the publisher log. The track counts describe these test scenes. See the [perception Quick Start](../../stages/stage3/perception/README.md) for reproducing the runs.
 
 ### ORB-SLAM3 playback and live camera
 
