@@ -1,5 +1,23 @@
 # Stage 3 perception
 
+## RDK X5 live browser preview
+
+The [live-preview source](live-preview/) is the camera path shown in the [updated Stage 3 demo](../../../README.md#stage-3-demo). It opens the B525 once and runs YOLOv8n, YOLO11n Face Covering Detection and YOLO11n Weapon Detection on the same frame. The browser shows the annotated frame and the processing FPS. The preview publishes JPEGs at up to six updates per second and the demo used the robot on the bench.
+
+On the RDK X5, download the YOLOv8n BPU artifact into `bpu/` using the [baseline setup](#reproduce-the-baseline-on-rdk-x5). Use the trained-model manifests and binaries from the existing RDK installation. The live runner reads `guardianbot-yolo11n-2026.json` and `guardianbot-yolo11n-v3-7.json` from `GUARDIANBOT_MODELS`, or the directory passed to `--models`. Each manifest provides the variant, classes, compiled filename and SHA-256. See the [model guide](../../../docs/stage3/MODEL_GUIDE.md) for the expected artifacts and distribution scope.
+
+From the repository root on the RDK X5:
+
+```bash
+export GUARDIANBOT_MODELS="$HOME/guardianbot-yolo11n-20261211/models"
+/usr/bin/python3 stages/stage3/perception/live-preview/guardianbot_fusion.py \
+  camera --rdk --web --no-save
+```
+
+Open `http://127.0.0.1:8765/` on the board, or forward local TCP port 8765 to `127.0.0.1:8765` on the board through the existing SSH connection and open the same URL on your computer. Use `--device` to select a different camera and `--web-port` to change the port. Press Ctrl+C to stop. The preview is read-only and listens on the loopback interface by default. Keep drive power disabled for the stationary test.
+
+A yellow box marks an unassigned detection. A `REVIEW` label marks a detection associated with the same temporary person track across consecutive frames for operator review.
+
 ## Trained YOLO11n modes
 
 YOLO11n Face Covering Detection has ten head and face classes. YOLO11n Weapon Detection has three object classes, Handgun, Knife and Rifle. Run one at a time with the B525 and HDMI desktop active. The launcher adds the model name and measured FPS to the preview. It saves an annotated recording, a benchmark log and the first confirmed detection event in a separate output directory per run.

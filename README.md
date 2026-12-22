@@ -15,6 +15,8 @@ The updated clip shows the Yahboom MCU power-supply fix and live browser results
 
 https://github.com/user-attachments/assets/f0e10c8b-db30-4261-aabe-5e435e5c7b30
 
+[Live preview source and setup](stages/stage3/perception/README.md#rdk-x5-live-browser-preview) · [MCU bench record](docs/stage3/DRIVE_AND_ASSEMBLY_TH.md#ตรวจอาการ-mcu-หลังเปลี่ยนแหล่งจ่าย)
+
 ---
 
 ## Table of Contents

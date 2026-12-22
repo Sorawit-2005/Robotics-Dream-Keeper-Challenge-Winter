@@ -1,6 +1,8 @@
 # Stage 3 — GuardianBot integration plan
 
-**Design revision — December 14, 2026.** Both YOLO11n BPU modes ran with the B525 and CPU tracking on the stationary RDK X5 bench. The submission uses the stationary fallback demo. The assembled drivetrain remains disconnected while the Yahboom power alarm is under diagnosis.
+**Design revision — December 14, 2026.** Both YOLO11n BPU modes ran with the B525 and CPU tracking on the stationary RDK X5 bench. Drive power was disabled during the original bench demo while the Yahboom power alarm was under diagnosis.
+
+**December 22 bench update.** The builder confirmed the Yahboom MCU issue was resolved after a power supply change. Drive and stop tests remain pending. The updated demo shows the stationary power-up and the live browser preview with detections from the trained face-covering model. [MCU bench record](DRIVE_AND_ASSEMBLY_TH.md#ตรวจอาการ-mcu-หลังเปลี่ยนแหล่งจ่าย) · [Updated demo](../../README.md#stage-3-demo)
 
 ## Concept and demo scope
 
