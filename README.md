@@ -11,7 +11,9 @@ The project is being developed for the **RDK Winter Challenge**, using the D-Rob
 
 ## Stage 3 Demo
 
-**GuardianBot v4 · 4:57** — Play the full demo below. For the sharpest view of the AI labels and board, [get the 1080p video and English or Thai subtitles](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-v4).
+**GuardianBot v4 · 4:57** — [Watch on YouTube](https://youtu.be/ZyoAprtedrg) · [Download the 1080p video and English or Thai subtitles](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-v4)
+
+You can also play the full demo here on GitHub.
 
 https://github.com/user-attachments/assets/208107d9-7b19-4db9-b145-05e586a5e964
 
