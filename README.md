@@ -7,7 +7,13 @@ The project is being developed for the **RDK Winter Challenge**, using the D-Rob
 
 > **Project Status:** Stage 3 integration
 >
-> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. YOLO11n Face Covering Detection achieved 7.10 FPS and YOLO11n Weapon Detection achieved 7.41 FPS in separate live runs. The fallback video shows the December 11 YOLOv8n recording. The drivetrain is assembled and its Yahboom power alarm is under diagnosis. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
+> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. YOLO11n Face Covering Detection achieved 7.10 FPS and YOLO11n Weapon Detection achieved 7.41 FPS in separate live runs. The fallback video shows the December 11 YOLOv8n recording. After a power supply change, the Yahboom MCU started successfully in a stationary bench test. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
+
+## Stage 3 Demo
+
+The updated clip shows the Yahboom MCU power-supply fix and live browser results from the trained face-covering model. The model names match the benchmark documentation.
+
+https://github.com/user-attachments/assets/f0e10c8b-db30-4261-aabe-5e435e5c7b30
 
 ---
 
