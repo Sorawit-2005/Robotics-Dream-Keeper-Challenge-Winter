@@ -7,15 +7,20 @@ The project is being developed for the **RDK Winter Challenge**, using the D-Rob
 
 > **Project Status:** Stage 3 integration
 >
-> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. YOLO11n Face Covering Detection achieved 7.10 FPS and YOLO11n Weapon Detection achieved 7.41 FPS in separate live runs. The fallback video shows the December 11 YOLOv8n recording. After a power supply change, the Yahboom MCU started successfully in a stationary bench test. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
+> The Stage 3 stationary bench recorded BPU detection with CPU tracking and ROS 2 telemetry. YOLO11n Face Covering Detection achieved 7.10 FPS and YOLO11n Weapon Detection achieved 7.41 FPS in separate live runs. After a power supply change, the Yahboom MCU started successfully in a stationary bench test. Floor operation remains unverified. [Quick Start](docs/stage3/QUICK_START.md) · [Technical notes](docs/stage3/TECHNICAL.md) · [Benchmark and evidence](docs/stage3/BENCHMARK.md)
 
 ## Stage 3 Demo
 
-The updated clip shows the Yahboom MCU power-supply fix and live browser results from the trained face-covering model. The model names match the benchmark documentation.
+**GuardianBot v4 · 4:57** — Play the full demo below. For the sharpest view of the AI labels and board, [get the 1080p video and English or Thai subtitles](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-v4).
 
-https://github.com/user-attachments/assets/f0e10c8b-db30-4261-aabe-5e435e5c7b30
+https://github.com/user-attachments/assets/208107d9-7b19-4db9-b145-05e586a5e964
 
-[Live preview source and setup](stages/stage3/perception/README.md#rdk-x5-live-browser-preview) · [MCU bench record](docs/stage3/DRIVE_AND_ASSEMBLY_TH.md#ตรวจอาการ-mcu-หลังเปลี่ยนแหล่งจ่าย)
+- **01:10** — Two trained YOLO11n models and their separate RDK X5 benchmarks.
+- **03:01** — The Yahboom controller warning, the power supply change and the stationary startup test.
+- **03:26** — Live AI in the browser. At **03:30**, watch the label change from `uncovered` to `mask` and back.
+- **03:45** — The simulated driving controls. Physical motion and stopping still need bench tests.
+
+[Live preview source and setup](stages/stage3/perception/README.md#rdk-x5-live-browser-preview) · [MCU bench record](docs/stage3/DRIVE_AND_ASSEMBLY_TH.md#ตรวจอาการ-mcu-หลังเปลี่ยนแหล่งจ่าย) · [Earlier bench footage](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214)
 
 ---
 
@@ -156,7 +161,7 @@ Additional project documentation will be maintained in the repository:
 
 ## Project Status
 
-**Current stage — Stage 3 Launch.** On December 12, the two trained YOLO11n modes ran live on the stationary RDK X5 bench with BPU inference, CPU tracking and ROS 2. The complete pipelines processed 7.10 FPS with YOLO11n Face Covering Detection and 7.41 FPS with YOLO11n Weapon Detection. The Yahboom link, motor compatibility and integrated motion are pending. [December 12 benchmark](docs/stage3/INTEGRATION_PLAN.md#december-12-live-yolo11n)
+**Current stage — Stage 3 Launch.** On December 12, the two trained YOLO11n modes ran live on the stationary RDK X5 bench with BPU inference, CPU tracking and ROS 2. The complete pipelines processed 7.10 FPS with YOLO11n Face Covering Detection and 7.41 FPS with YOLO11n Weapon Detection. The [v4 demo](#stage-3-demo) adds the MCU power-up test and read-only live browser preview. The Yahboom serial link, motor compatibility and integrated motion are pending. [December 12 benchmark](docs/stage3/INTEGRATION_PLAN.md#december-12-live-yolo11n)
 
 ## License
 

@@ -13,7 +13,7 @@ Logitech B525 USB -> V4L2 capture -> latest frame on RDK X5
 
 The BPU and CPU tracking run on the same RDK X5. YOLO11n Face Covering Detection and YOLO11n Weapon Detection used separate runs and separate model manifests. The recorded fallback video shows the earlier YOLOv8n hardware run and summarizes the newer results. A confirmed detection is an observation for operator review.
 
-The December 22 live browser preview reads one B525 stream, runs YOLOv8n and the two trained YOLO11n models on each processed frame, and serves an annotated JPEG. The browser build uses a read-only HTTP preview and loopback binding by default. Its frame rate is separate from the earlier single-model benchmarks. [Live preview setup](../../stages/stage3/perception/README.md#rdk-x5-live-browser-preview) · [Updated demo](../../README.md#stage-3-demo)
+The December 22 live browser preview reads one B525 stream, runs YOLOv8n and the two trained YOLO11n models on each processed frame, and serves an annotated JPEG. The browser build uses a read-only HTTP preview and loopback binding by default. Its frame rate is separate from the earlier single-model benchmarks. [Live preview setup](../../stages/stage3/perception/README.md#rdk-x5-live-browser-preview) · [Watch the live preview in v4 at 03:26](../../README.md#stage-3-demo)
 
 ## ORB-SLAM3 mapping and localization
 
@@ -40,7 +40,7 @@ The live test used one B525 camera without IMU or encoder measurements. Its mono
 
 ## Safety, known issues and recovery
 
-- The Stage 3 perception demo and benchmark were stationary. On December 22, the builder confirmed the Yahboom MCU issue was resolved after changing the power source. A follow-up clip shows the board powering up with the robot stationary. USB serial communication, motor direction, encoder feedback, loss-of-command stopping, independent drive cutoff and floor operation remain unverified. [MCU bench record](DRIVE_AND_ASSEMBLY_TH.md#ตรวจอาการ-mcu-หลังเปลี่ยนแหล่งจ่าย)
+- The Stage 3 perception demo and benchmark were stationary. On December 22, the builder confirmed the Yahboom MCU issue was resolved after changing the power source. The [v4 demo at 03:20](../../README.md#stage-3-demo) shows the board powering up with the robot stationary. USB serial communication, motor direction, encoder feedback, loss-of-command stopping, independent drive cutoff and floor operation remain unverified. [MCU bench record](DRIVE_AND_ASSEMBLY_TH.md#ตรวจอาการ-mcu-หลังเปลี่ยนแหล่งจ่าย)
 - Keep drive power disabled during the bench. The pending drive sequence is controller power verification with outputs disconnected, individual wheel checks on a stand, then command timeout and physical cutoff checks before floor motion. [Drive and wiring procedure](DRIVE_AND_ASSEMBLY_TH.md)
 - One camera process owns the B525 at a time. Switch between YOLO and ORB-SLAM3 only after the previous app has closed and saved its output. [Recovery and shutdown](QUICK_START.md#recovery)
 - The present dashboard, operator map approval and event-only video recording are exercised in the simulation with synthetic inputs. The real bench saved an annotated run recording and a first-event JPEG/JSON. [Simulation](../../stages/stage3/simulation/README.md)

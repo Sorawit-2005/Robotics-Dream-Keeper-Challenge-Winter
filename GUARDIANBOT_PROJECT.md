@@ -67,7 +67,7 @@ Mount the Stage 1 USB camera in a fixed position on the Robo Base Mini. Verify t
 
 ### 2.6 Dashboard & Notifications
 
-An optional dashboard can show event snapshots, timestamps, and status. Raw camera frames stay on the robot for the Stage 3 baseline. Live video streaming is a separate future idea outside the current proposal and demo scope.
+An optional dashboard can show event snapshots, timestamps, and status. Raw camera frames stay on the robot for the Stage 3 baseline. The [Stage 3 v4 demo](README.md#stage-3-demo) also shows a separate [read-only browser preview](stages/stage3/perception/README.md#rdk-x5-live-browser-preview) with live detections. The driving controls shown later in the video run in a simulation.
 
 ## 3. Working Principle
 

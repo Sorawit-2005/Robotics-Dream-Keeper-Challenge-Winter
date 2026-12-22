@@ -1,6 +1,6 @@
 # GuardianBot Stage 3 Quick Start
 
-The stationary perception bench runs on an RDK X5 with a Logitech B525. The drive circuit stays disconnected during this demo. The current release includes a recorded YOLOv8n baseline, results for YOLO11n Face Covering Detection and YOLO11n Weapon Detection from separate runs, and a separate live ORB-SLAM3 experiment.
+The stationary perception bench runs on an RDK X5 with a Logitech B525. The drive circuit stays disconnected for the perception tests below. [Watch the Stage 3 v4 demo](../../README.md#stage-3-demo) for the YOLO results, the separate ORB-SLAM3 experiment, the MCU power-up test and the live camera view. To reproduce the browser segment at 03:26, follow the [live preview setup](../../stages/stage3/perception/README.md#rdk-x5-live-browser-preview).
 
 ## Setup on the RDK X5
 

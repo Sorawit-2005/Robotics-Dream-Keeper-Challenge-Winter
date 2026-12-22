@@ -35,4 +35,6 @@ In the December 12 run, TrackMonocular latency was 93.33 ms at p50 and 209.54 ms
 
 ## Demo recording
 
-The 3:20 fallback video contains 65.20 seconds of recorded YOLOv8n inference and later benchmark summaries. The original YOLO11n clips were retained on the RDK X5. The archived logs show the original variant IDs `2026` (Face Covering Detection) and `v3-7` (Weapon Detection).
+[Watch GuardianBot v4 (4:57)](../../README.md#stage-3-demo) for the two YOLO11n results at 01:36 and the live browser preview at 03:26. The browser preview runs several models together. Each YOLO11n benchmark used a separate run. [Full HD video and subtitles](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-v4)
+
+The [earlier 3:20 fallback video](https://github.com/Sorawit-2005/Robotics-Dream-Keeper-Challenge-Winter/releases/tag/guardianbot-stage3-bench-20261214) contains 65.20 seconds of recorded YOLOv8n inference and later benchmark summaries. The original YOLO11n clips were retained on the RDK X5. The archived logs show the original variant IDs `2026` (Face Covering Detection) and `v3-7` (Weapon Detection).
